@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal UI | 設定</title>
+<link rel="stylesheet" href="assets/base.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ui-theme')||'dark'}catch(e){}</script>
+</head>
+<body data-page="settings">
+
+<main class="page" id="content">
+  <h1 class="page__title">設定</h1>
+  <p class="page__lead">設定は項目ごとにまとめ、即時に反映されるものはスイッチ、選択が必要なものは行をタップして開くダイアログにします。</p>
+
+  <section class="section">
+    <div class="set-group">
+      <h2 class="set-group__title">アカウント</h2>
+      <ul class="list">
+        <li>
+          <button class="li li--button" type="button" data-open-dialog="accountDlg">
+            <span class="avatar avatar--lg" style="--c:#0d7a72" id="curAvatar">佐</span>
+            <span class="li__text">
+              <span class="li__title" style="display:block" id="curName">佐藤 美咲</span>
+              <span class="li__sub" style="display:block" id="curMail">misaki@example.com</span>
+            </span>
+            <span class="li__meta">切り替え</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <div class="set-group">
+      <h2 class="set-group__title">表示</h2>
+      <ul class="list">
+        <li class="li" style="justify-content:space-between">
+          <span class="li__text"><span class="li__title" style="display:block">ダークモード</span><span class="li__sub" style="display:block">画面全体の配色を暗くします</span></span>
+          <label class="sw"><input type="checkbox" id="setDark" role="switch"><span class="sw__track"><span class="sw__thumb"></span></span></label>
+        </li>
+        <li class="li" style="justify-content:space-between">
+          <span class="li__text"><span class="li__title" style="display:block">文字サイズ</span><span class="li__sub" style="display:block">メニューの文字の大きさ</span></span>
+          <div class="seg" data-single role="group" aria-label="文字サイズ">
+            <button type="button" aria-pressed="false">小</button>
+            <button type="button" aria-pressed="true">標準</button>
+            <button type="button" aria-pressed="false">大</button>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="set-group">
+      <h2 class="set-group__title">通知</h2>
+      <ul class="list">
+        <li class="li" style="justify-content:space-between">
+          <span class="li__text"><span class="li__title" style="display:block">メール通知</span><span class="li__sub" style="display:block">コメントや共有を受け取ります</span></span>
+          <label class="sw"><input type="checkbox" checked role="switch"><span class="sw__track"><span class="sw__thumb"></span></span></label>
+        </li>
+        <li class="li" style="justify-content:space-between">
+          <span class="li__text"><span class="li__title" style="display:block">プッシュ通知</span><span class="li__sub" style="display:block">端末に通知を表示します</span></span>
+          <label class="sw"><input type="checkbox" role="switch"><span class="sw__track"><span class="sw__thumb"></span></span></label>
+        </li>
+      </ul>
+    </div>
+
+    <div class="set-group">
+      <h2 class="set-group__title">その他</h2>
+      <ul class="list">
+        <li>
+          <button class="li li--button" type="button" data-snack-msg="キャッシュを消去しました">
+            <span class="li__text"><span class="li__title" style="display:block">キャッシュを消去</span></span>
+          </button>
+        </li>
+        <li>
+          <button class="li li--button" type="button" data-open-dialog="logoutDlg" style="color:var(--error)">
+            <span class="li__text"><span class="li__title" style="display:block">ログアウト</span></span>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- アカウント切り替え -->
+  <dialog class="dlg" id="accountDlg" aria-labelledby="accountTitle">
+    <h2 class="dlg__title" id="accountTitle">アカウントを選択</h2>
+    <fieldset style="border:0;margin:0;padding:0">
+      <legend class="hint" style="padding:0;margin-bottom:8px">使用するアカウント</legend>
+      <div class="col" style="gap:4px">
+        <label class="li" style="padding:8px 12px;border-radius:var(--r-sm);cursor:pointer">
+          <span class="avatar" style="--c:#0d7a72">佐</span>
+          <span class="li__text"><span class="li__title" style="display:block">佐藤 美咲</span><span class="li__sub" style="display:block">misaki@example.com</span></span>
+          <input type="radio" class="rd" name="acct" value="佐藤 美咲" data-mail="misaki@example.com" data-color="#0d7a72" data-initial="佐" checked>
+        </label>
+        <label class="li" style="padding:8px 12px;border-radius:var(--r-sm);cursor:pointer">
+          <span class="avatar" style="--c:#188038">田</span>
+          <span class="li__text"><span class="li__title" style="display:block">田中 健太</span><span class="li__sub" style="display:block">kenta@example.com</span></span>
+          <input type="radio" class="rd" name="acct" value="田中 健太" data-mail="kenta@example.com" data-color="#188038" data-initial="田">
+        </label>
+        <label class="li" style="padding:8px 12px;border-radius:var(--r-sm);cursor:pointer">
+          <span class="avatar" style="--c:#b06000">鈴</span>
+          <span class="li__text"><span class="li__title" style="display:block">鈴木 あかり</span><span class="li__sub" style="display:block">akari@example.com</span></span>
+          <input type="radio" class="rd" name="acct" value="鈴木 あかり" data-mail="akari@example.com" data-color="#b06000" data-initial="鈴">
+        </label>
+      </div>
+    </fieldset>
+    <div class="dlg__actions">
+      <button class="btn btn--text" type="button" data-close-dialog>キャンセル</button>
+      <button class="btn btn--filled" type="button" id="accountApply" data-close-dialog>切り替える</button>
+    </div>
+  </dialog>
+
+  <!-- ログアウト確認 -->
+  <dialog class="dlg" id="logoutDlg" aria-labelledby="logoutTitle">
+    <h2 class="dlg__title" id="logoutTitle">ログアウトしますか？</h2>
+    <p class="dlg__body">この端末に保存された下書きは、次回ログイン時に復元されます。</p>
+    <div class="dlg__actions">
+      <button class="btn btn--text" type="button" data-close-dialog>キャンセル</button>
+      <button class="btn btn--danger btn--filled" type="button" data-close-dialog data-snack-msg="ログアウトしました">ログアウト</button>
+    </div>
+  </dialog>
+</main>
+
+<script src="assets/app.js" defer></script>
+<script>
+(function () {
+  // アカウント切り替えの適用
+  var apply = document.getElementById('accountApply');
+  apply.addEventListener('click', function () {
+    var checked = document.querySelector('input[name="acct"]:checked');
+    if (!checked) return;
+    document.getElementById('curName').textContent = checked.value;
+    document.getElementById('curMail').textContent = checked.dataset.mail;
+    var av = document.getElementById('curAvatar');
+    av.textContent = checked.dataset.initial;
+    av.style.setProperty('--c', checked.dataset.color);
+    window.showSnack('アカウントを切り替えました');
+  });
+
+  // data-snack-msg を持つボタン・ダイアログ操作で通知
+  document.querySelectorAll('[data-snack-msg]').forEach(function (b) {
+    b.addEventListener('click', function () { window.showSnack(b.dataset.snackMsg); });
+  });
+
+  // ダークモードのスイッチとテーマを連動
+  var dark = document.getElementById('setDark');
+  dark.checked = document.documentElement.dataset.theme === 'dark';
+  dark.addEventListener('change', function () {
+    var t = dark.checked ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem('ui-theme', t); } catch (e) { /* */ }
+    var tb = document.getElementById('themeBtn');
+    if (tb) tb.setAttribute('aria-label', dark.checked ? 'ライトに切り替え' : 'ダークに切り替え');
+  });
+})();
+</script>
+</body>
+</html>

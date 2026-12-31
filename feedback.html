@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal UI | ダイアログ・通知</title>
+<link rel="stylesheet" href="assets/base.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ui-theme')||'dark'}catch(e){}</script>
+</head>
+<body data-page="feedback">
+
+<main class="page" id="content">
+  <h1 class="page__title">ダイアログ・通知</h1>
+  <p class="page__lead">重要な確認はダイアログ、短い完了の知らせはスナックバー、画面下からの追加操作はボトムシートを使います。</p>
+
+  <section class="section">
+    <h2 class="section__title">ダイアログ</h2>
+    <div class="demo row">
+      <button class="btn btn--outlined" type="button" data-open-dialog="dlgInfo">情報</button>
+      <button class="btn btn--danger btn--outlined" type="button" data-open-dialog="dlgDanger">削除の確認</button>
+      <button class="btn btn--outlined" type="button" data-open-dialog="dlgForm">フォーム</button>
+    </div>
+
+    <dialog class="dlg" id="dlgInfo" aria-labelledby="dlgInfoTitle">
+      <h2 class="dlg__title" id="dlgInfoTitle">新しいバージョンがあります</h2>
+      <p class="dlg__body">変更点は、通知設定の追加と表示速度の改善です。今すぐ更新するか、後で更新できます。</p>
+      <div class="dlg__actions">
+        <button class="btn btn--text" type="button" data-close-dialog>後で</button>
+        <button class="btn btn--filled" type="button" data-close-dialog>更新する</button>
+      </div>
+    </dialog>
+
+    <dialog class="dlg" id="dlgDanger" aria-labelledby="dlgDangerTitle">
+      <h2 class="dlg__title" id="dlgDangerTitle">このファイルを削除しますか？</h2>
+      <p class="dlg__body">削除したファイルは30日間ごみ箱に残り、その後完全に削除されます。</p>
+      <div class="dlg__actions">
+        <button class="btn btn--text" type="button" data-close-dialog>キャンセル</button>
+        <button class="btn btn--danger btn--filled" type="button" data-close-dialog data-snack-after>削除</button>
+      </div>
+    </dialog>
+
+    <dialog class="dlg" id="dlgForm" aria-labelledby="dlgFormTitle">
+      <h2 class="dlg__title" id="dlgFormTitle">新しいフォルダ</h2>
+      <div class="col">
+        <div class="field">
+          <input id="folderName" class="field__input" type="text" placeholder=" " maxlength="60">
+          <label class="field__label" for="folderName">フォルダ名</label>
+          <div class="field__help">60文字以内</div>
+        </div>
+      </div>
+      <div class="dlg__actions">
+        <button class="btn btn--text" type="button" data-close-dialog>キャンセル</button>
+        <button class="btn btn--filled" type="button" data-close-dialog data-snack-after>作成</button>
+      </div>
+    </dialog>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">ボトムシート</h2>
+    <div class="demo row">
+      <button class="btn btn--tonal" type="button" data-open-sheet="sheet1">共有の方法を選ぶ</button>
+    </div>
+    <div class="sheet" id="sheet1" role="dialog" aria-labelledby="sheet1Title" aria-modal="true">
+      <div class="sheet__handle" aria-hidden="true"></div>
+      <h2 class="sheet__title" id="sheet1Title">共有</h2>
+      <div class="list" style="border:0;padding:0">
+        <button class="li li--button" type="button" data-close-sheet>
+          <span class="avatar avatar--sm" style="--c:#0d7a72">A</span>
+          <span class="li__text"><span class="li__title" style="display:block">メールで送る</span></span>
+        </button>
+        <button class="li li--button" type="button" data-close-sheet>
+          <span class="avatar avatar--sm" style="--c:#188038">L</span>
+          <span class="li__text"><span class="li__title" style="display:block">リンクをコピー</span></span>
+        </button>
+        <button class="li li--button" type="button" data-close-sheet>
+          <span class="avatar avatar--sm" style="--c:#b06000">S</span>
+          <span class="li__text"><span class="li__title" style="display:block">チームに投稿</span></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">スナックバー</h2>
+    <div class="demo row">
+      <button class="btn btn--outlined" type="button" data-snack-btn="保存しました">メッセージのみ</button>
+      <button class="btn btn--outlined" type="button" data-snack-btn="ファイルを移動しました" data-snack-action="元に戻す">元に戻す付き</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">アラート</h2>
+    <div class="demo col">
+      <div class="alert alert--info" role="status">
+        <span>新機能: チームのメンバー管理が更新されました。</span>
+      </div>
+      <div class="alert alert--success" role="status">
+        <span>変更を保存しました。</span>
+      </div>
+      <div class="alert alert--warn" role="status">
+        <span>ストレージの残りが少なくなっています（残り 10%）。</span>
+        <button class="btn btn--text btn--sm" type="button">詳しく</button>
+      </div>
+      <div class="alert alert--error" role="alert">
+        <span>送信に失敗しました。接続を確認してもう一度お試しください。</span>
+        <button class="btn btn--text btn--sm" type="button">再試行</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/app.js" defer></script>
+<script>
+(function () {
+  // 「削除」「作成」を押したら完了の通知を出す
+  document.querySelectorAll('[data-snack-after]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      window.showSnack(b.textContent.trim() === '削除' ? 'ファイルを削除しました' : 'フォルダを作成しました');
+    });
+  });
+  // data-snack-btn: 任意のメッセージを出すボタン
+  document.querySelectorAll('[data-snack-btn]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var action = b.dataset.snackAction;
+      window.showSnack(b.dataset.snackBtn, action, action ? function () { window.showSnack('元に戻しました'); } : null);
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal UI | 進捗・読み込み</title>
+<link rel="stylesheet" href="assets/base.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ui-theme')||'dark'}catch(e){}</script>
+</head>
+<body data-page="progress">
+
+<main class="page" id="content">
+  <h1 class="page__title">進捗・読み込み</h1>
+  <p class="page__lead">長さが分かる処理は直線バー、分からない処理は円形インジケーターを使います。読み込み中の領域は、中身の形を先に見せます。</p>
+
+  <section class="section">
+    <h2 class="section__title">直線（進捗が分かる）</h2>
+    <div class="demo col">
+      <div>
+        <div class="row spread" style="justify-content:space-between;margin-bottom:8px">
+          <span class="muted">アップロード</span><span class="muted" id="runLabel">0%</span>
+        </div>
+        <div class="prog" role="progressbar" aria-label="アップロードの進捗" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="prog__bar" id="runBar"></div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn btn--filled" type="button" data-progress-run="runBar" data-progress-label="runLabel">アップロードを開始</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">直線（長さが分からない）</h2>
+    <div class="demo col">
+      <div class="prog prog--ind" role="progressbar" aria-label="確認中" aria-busy="true">
+        <div class="prog__bar"></div>
+      </div>
+      <div class="prog prog--ind prog--thick" role="progressbar" aria-label="同期中" aria-busy="true">
+        <div class="prog__bar"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">円形</h2>
+    <div class="demo row" style="gap:32px">
+      <svg class="spinner spinner--sm" viewBox="0 0 50 50" role="img" aria-label="読み込み中（小）">
+        <circle cx="25" cy="25" r="20"/>
+      </svg>
+      <svg class="spinner" viewBox="0 0 50 50" role="img" aria-label="読み込み中">
+        <circle cx="25" cy="25" r="20"/>
+      </svg>
+      <span class="hint">色は文字色の前景色に合わせて変えられます（currentColor）</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">スケルトン（中身の形を先に表示）</h2>
+    <div class="demo">
+      <div class="row" style="align-items:flex-start;gap:16px">
+        <span class="skel" style="width:40px;height:40px;border-radius:50%;flex:none"></span>
+        <div class="col" style="flex:1;gap:10px">
+          <span class="skel" style="width:40%"></span>
+          <span class="skel" style="width:90%"></span>
+          <span class="skel" style="width:70%"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

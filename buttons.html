@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal UI | ボタン</title>
+<link rel="stylesheet" href="assets/base.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ui-theme')||'dark'}catch(e){}</script>
+</head>
+<body data-page="buttons">
+
+<main class="page" id="content">
+  <h1 class="page__title">ボタン</h1>
+  <p class="page__lead">操作の重要度に応じて5種類を使い分けます。主要操作は1画面に1つまでが基本です。</p>
+
+  <section class="section">
+    <h2 class="section__title">種類</h2>
+    <div class="demo">
+      <p class="caption">塗りつぶし（最も重要な操作）</p>
+      <div class="row">
+        <button class="btn btn--filled" type="button">保存</button>
+        <button class="btn btn--filled" type="button" disabled>保存（無効）</button>
+      </div>
+      <p class="caption" style="margin-top:20px">トーナル（副次的な操作）</p>
+      <div class="row">
+        <button class="btn btn--tonal" type="button">下書き保存</button>
+      </div>
+      <p class="caption" style="margin-top:20px">枠線</p>
+      <div class="row">
+        <button class="btn btn--outlined" type="button">キャンセル</button>
+      </div>
+      <p class="caption" style="margin-top:20px">テキスト</p>
+      <div class="row">
+        <button class="btn btn--text" type="button">詳細を見る</button>
+        <button class="btn btn--text" type="button" disabled>無効</button>
+      </div>
+      <p class="caption" style="margin-top:20px">危険な操作</p>
+      <div class="row">
+        <button class="btn btn--danger btn--filled" type="button">削除</button>
+        <button class="btn btn--danger btn--outlined" type="button">アカウントを停止</button>
+        <button class="btn btn--danger btn--text" type="button">ログをクリア</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">サイズ</h2>
+    <div class="demo row">
+      <button class="btn btn--filled btn--sm" type="button">小</button>
+      <button class="btn btn--filled" type="button">標準</button>
+      <button class="btn btn--filled btn--lg" type="button">大</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">アイコン付き</h2>
+    <div class="demo row">
+      <button class="btn btn--tonal" type="button">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        新規作成
+      </button>
+      <button class="btn btn--outlined" type="button">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        フィルター
+      </button>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">読み込み中</h2>
+    <div class="demo row">
+      <button class="btn btn--filled" type="button" data-load="送信しました">送信</button>
+      <button class="btn btn--outlined" type="button" data-load="エクスポートが完了しました">エクスポート</button>
+    </div>
+    <p class="hint" style="margin-top:12px">ボタンを押すと、処理中の表示になり完了後にスナックバーが出ます。</p>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">アイコンボタン</h2>
+    <div class="demo row">
+      <button class="icon-btn" type="button" aria-label="編集">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>
+      </button>
+      <button class="icon-btn icon-btn--tonal" type="button" aria-label="共有">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+      </button>
+      <button class="icon-btn" type="button" aria-label="削除" disabled>
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">フローティングボタン</h2>
+    <div class="demo row">
+      <button class="float" type="button" aria-label="作成">
+        <svg class="i" style="width:24px;height:24px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button class="float float--sm" type="button" aria-label="作成（小）">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button class="float float--ext" type="button">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        新しいメモ
+      </button>
+    </div>
+  </section>
+</main>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

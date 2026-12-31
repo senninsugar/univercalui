@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal UI | チャット</title>
+<link rel="stylesheet" href="assets/base.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ui-theme')||'dark'}catch(e){}</script>
+</head>
+<body data-page="chat">
+
+<main class="page" id="content">
+  <h1 class="page__title">チャット</h1>
+  <p class="page__lead">会話一覧から選び、メッセージを送ります。送信後は入力中の表示が出て、返信が届きます（デモ用の固定文です）。</p>
+
+  <section class="section">
+    <div class="chat">
+      <aside class="chat__list" aria-label="会話一覧">
+        <div class="chat__list-head">会話</div>
+        <button class="chat__item" type="button" data-chat="0" aria-current="true">
+          <span class="avatar avatar--sm" style="--c:#0d7a72">佐</span>
+          <span class="chat__item-text">
+            <span class="chat__item-title" style="display:block">佐藤 美咲</span>
+            <span class="chat__item-sub" style="display:block">資料のレビューをお願いします</span>
+          </span>
+        </button>
+        <button class="chat__item" type="button" data-chat="1">
+          <span class="avatar avatar--sm" style="--c:#188038">田</span>
+          <span class="chat__item-text">
+            <span class="chat__item-title" style="display:block">開発チーム</span>
+            <span class="chat__item-sub" style="display:block">リリースは金曜の予定です</span>
+          </span>
+        </button>
+        <button class="chat__item" type="button" data-chat="2">
+          <span class="avatar avatar--sm" style="--c:#b06000">鈴</span>
+          <span class="chat__item-text">
+            <span class="chat__item-title" style="display:block">鈴木 あかり</span>
+            <span class="chat__item-sub" style="display:block">ありがとうございます</span>
+          </span>
+        </button>
+      </aside>
+
+      <section class="chat__main" aria-label="会話">
+        <header class="chat__head">
+          <span class="avatar avatar--sm" id="chatAvatar" style="--c:#0d7a72">佐</span>
+          <div>
+            <div class="li__title" id="chatName" style="font-weight:500">佐藤 美咲</div>
+            <div class="li__meta" id="chatState">オンライン</div>
+          </div>
+          <span class="spacer"></span>
+          <button class="icon-btn" type="button" aria-label="その他">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></svg>
+          </button>
+        </header>
+
+        <div class="msgs" id="msgs" role="log" aria-live="polite"></div>
+
+        <div class="chip-row" id="suggest">
+          <button class="chip" type="button" data-say="了解しました">了解しました</button>
+          <button class="chip" type="button" data-say="明日までに返信します">明日までに返信します</button>
+          <button class="chip" type="button" data-say="少し時間をください">少し時間をください</button>
+        </div>
+
+        <form class="composer" id="composer" autocomplete="off">
+          <input id="chatInput" type="text" placeholder="メッセージを入力" aria-label="メッセージを入力">
+          <button class="icon-btn icon-btn--tonal" type="submit" aria-label="送信">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2-7z"/></svg>
+          </button>
+        </form>
+      </section>
+    </div>
+  </section>
+</main>
+
+<script src="assets/app.js" defer></script>
+<script>
+(function () {
+  var conversations = [
+    {
+      name: '佐藤 美咲', color: '#0d7a72', initial: '佐', state: 'オンライン',
+      msgs: [
+        { me: false, text: '企画書の初稿を共有しました。確認をお願いできますか。', time: '10:12' },
+        { me: true, text: '確認します。午後までに見ておきますね。', time: '10:20' },
+        { me: false, text: '資料のレビューをお願いします。', time: '10:31' }
+      ],
+      replies: ['承知しました。コメントを入れておきます。', 'ありがとうございます。助かります。']
+    },
+    {
+      name: '開発チーム', color: '#188038', initial: '田', state: '5人が参加中',
+      msgs: [
+        { me: false, text: 'リリースの準備が整いました。', time: '09:00' },
+        { me: false, text: 'リリースは金曜の予定です。', time: '09:02' }
+      ],
+      replies: ['了解です。テストは今日中に終わらせます。']
+    },
+    {
+      name: '鈴木 あかり', color: '#b06000', initial: '鈴', state: '退席中',
+      msgs: [
+        { me: true, text: '予算表の修正を反映しました。', time: '昨日' },
+        { me: false, text: 'ありがとうございます。', time: '昨日' }
+      ],
+      replies: ['確認しておきます。']
+    }
+  ];
+
+  var current = 0;
+  var msgs = document.getElementById('msgs');
+  var items = Array.prototype.slice.call(document.querySelectorAll('[data-chat]'));
+  var input = document.getElementById('chatInput');
+  var form = document.getElementById('composer');
+  var typingEl = null;
+  var replyIndex = [0, 0, 0];
+
+  function bubble(m) {
+    var wrap = document.createDocumentFragment();
+    var el = document.createElement('div');
+    el.className = 'msg' + (m.me ? ' msg--me' : '');
+    el.textContent = m.text;
+    var t = document.createElement('div');
+    t.className = 'msg__time';
+    t.textContent = m.time;
+    wrap.append(el, t);
+    return wrap;
+  }
+
+  function render() {
+    var c = conversations[current];
+    msgs.innerHTML = '';
+    c.msgs.forEach(function (m) { msgs.append(bubble(m)); });
+    msgs.scrollTop = msgs.scrollHeight;
+    document.getElementById('chatName').textContent = c.name;
+    document.getElementById('chatState').textContent = c.state;
+    var av = document.getElementById('chatAvatar');
+    av.textContent = c.initial;
+    av.style.setProperty('--c', c.color);
+    items.forEach(function (b, i) { b.setAttribute('aria-current', String(i === current)); });
+  }
+
+  function now() {
+    var d = new Date();
+    return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+
+  function send(text) {
+    text = text.trim();
+    if (!text) return;
+    var c = conversations[current];
+    var m = { me: true, text: text, time: now() };
+    c.msgs.push(m);
+    msgs.append(bubble(m));
+    msgs.scrollTop = msgs.scrollHeight;
+    input.value = '';
+    showTyping();
+    var idx = current;
+    setTimeout(function () {
+      hideTyping();
+      var list = conversations[idx].replies;
+      var reply = { me: false, text: list[replyIndex[idx] % list.length], time: now() };
+      replyIndex[idx] += 1;
+      conversations[idx].msgs.push(reply);
+      if (idx === current) {
+        msgs.append(bubble(reply));
+        msgs.scrollTop = msgs.scrollHeight;
+      }
+    }, 1200);
+  }
+
+  function showTyping() {
+    hideTyping();
+    typingEl = document.createElement('div');
+    typingEl.className = 'typing';
+    typingEl.setAttribute('aria-label', '入力中');
+    typingEl.innerHTML = '<span></span><span></span><span></span>';
+    msgs.append(typingEl);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function hideTyping() {
+    if (typingEl) { typingEl.remove(); typingEl = null; }
+  }
+
+  items.forEach(function (b) {
+    b.addEventListener('click', function () {
+      current = +b.dataset.chat;
+      render();
+    });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    send(input.value);
+  });
+
+  document.querySelectorAll('[data-say]').forEach(function (b) {
+    b.addEventListener('click', function () { send(b.dataset.say); });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

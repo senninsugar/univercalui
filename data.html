@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal UI | リスト・表・カード</title>
+<link rel="stylesheet" href="assets/base.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ui-theme')||'dark'}catch(e){}</script>
+</head>
+<body data-page="data">
+
+<main class="page" id="content">
+  <h1 class="page__title">リスト・表・カード</h1>
+  <p class="page__lead">項目の数が多い情報は表、1件ごとに読む情報はリスト、見た目で選ぶ対象はカードにします。</p>
+
+  <section class="section">
+    <h2 class="section__title">リスト</h2>
+    <ul class="list">
+      <li class="li">
+        <span class="avatar" style="--c:#0d7a72">佐</span>
+        <div class="li__text">
+          <div class="li__title">佐藤 美咲</div>
+          <div class="li__sub">デザイン・編集者</div>
+        </div>
+        <span class="tag tag--success">オンライン</span>
+      </li>
+      <li class="li">
+        <span class="avatar" style="--c:#188038">田</span>
+        <div class="li__text">
+          <div class="li__title">田中 健太</div>
+          <div class="li__sub">開発・閲覧者</div>
+        </div>
+        <span class="tag">退席中</span>
+      </li>
+      <li class="divider" role="presentation"></li>
+      <li>
+        <button class="li li--button" type="button">
+          <span class="avatar" style="--c:#b06000">鈴</span>
+          <span class="li__text">
+            <span class="li__title" style="display:block">鈴木 あかり</span>
+            <span class="li__sub" style="display:block">プロジェクト管理</span>
+          </span>
+          <span class="li__meta">昨日</span>
+        </button>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">表（並べ替え・複数選択）</h2>
+    <div class="tbl-wrap">
+      <table class="tbl" data-sortable>
+        <thead>
+          <tr>
+            <th style="width:48px"><input type="checkbox" class="cb" data-select-all aria-label="すべて選択"></th>
+            <th data-sort>名前</th>
+            <th data-sort>担当</th>
+            <th data-sort class="num">容量</th>
+            <th data-sort>更新日</th>
+            <th>状態</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="checkbox" class="cb" aria-label="選択: 企画書"></td>
+            <td>企画書.docx</td>
+            <td>佐藤</td>
+            <td class="num" data-value="2400">2.4 MB</td>
+            <td data-value="20261225">2026/12/25</td>
+            <td><span class="tag tag--success">公開</span></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="cb" aria-label="選択: 予算表"></td>
+            <td>予算表.xlsx</td>
+            <td>田中</td>
+            <td class="num" data-value="8600">8.6 MB</td>
+            <td data-value="20261229">2026/12/29</td>
+            <td><span class="tag tag--warn">確認待ち</span></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="cb" aria-label="選択: 写真フォルダ"></td>
+            <td>写真フォルダ</td>
+            <td>鈴木</td>
+            <td class="num" data-value="15200">15.2 MB</td>
+            <td data-value="20261201">2026/12/01</td>
+            <td><span class="tag">非公開</span></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="cb" aria-label="選択: 議事録"></td>
+            <td>議事録.pdf</td>
+            <td>佐藤</td>
+            <td class="num" data-value="320">320 KB</td>
+            <td data-value="20261230">2026/12/30</td>
+            <td><span class="tag tag--error">エラー</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint" style="margin-top:8px">列見出しを押すと並べ替えます。左のチェックで複数選択できます。</p>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">カード</h2>
+    <div class="cards">
+      <div class="card card--outlined">
+        <div class="card__media" aria-hidden="true"></div>
+        <div class="card__title">デザインシステム</div>
+        <div class="card__text">色、文字、部品の基準をまとめたドキュメントです。</div>
+        <div class="card__actions"><button class="btn btn--text btn--sm" type="button">開く</button></div>
+      </div>
+      <a class="card card--elevated card--clickable" href="#">
+        <div class="card__title">週次レポート</div>
+        <div class="card__text">先週の数字と進捗を1ページにまとめます。</div>
+        <div class="row" style="margin-top:auto;padding-top:8px">
+          <span class="tag tag--info">共有中</span>
+          <span class="li__meta spacer" style="text-align:right">更新 1時間前</span>
+        </div>
+      </a>
+      <div class="card card--outlined">
+        <div class="stat">128</div>
+        <div class="stat__label">今月の完了タスク</div>
+        <div class="row" style="margin-top:8px"><span class="tag tag--success">先月より +12</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">アバター・バッジ・タグ</h2>
+    <div class="demo col">
+      <div class="row">
+        <span class="avatar avatar--sm" style="--c:#0d7a72">A</span>
+        <span class="avatar" style="--c:#188038">B</span>
+        <span class="avatar avatar--lg" style="--c:#b06000">C</span>
+        <div class="avatars" style="margin-left:16px" aria-label="参加中のメンバー">
+          <span class="avatar" style="--c:#8e24aa">D</span>
+          <span class="avatar" style="--c:#00838f">E</span>
+          <span class="avatar" style="--c:#c62828">F</span>
+          <span class="avatar" style="--c:#5f6368">+3</span>
+        </div>
+      </div>
+      <div class="row">
+        <span class="badge">3</span>
+        <span class="badge">99+</span>
+        <span class="dot" aria-label="未読あり"></span>
+        <span class="tag tag--success">完了</span>
+        <span class="tag tag--warn">期限間近</span>
+        <span class="tag tag--error">失敗</span>
+        <span class="tag tag--info">情報</span>
+        <span class="tag">下書き</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

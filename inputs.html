@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal UI | 入力・選択</title>
+<link rel="stylesheet" href="assets/base.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ui-theme')||'dark'}catch(e){}</script>
+</head>
+<body data-page="inputs">
+
+<main class="page" id="content">
+  <h1 class="page__title">入力・選択</h1>
+  <p class="page__lead">ラベルは入力中に上へ移動します。エラーは下に短く示し、色だけに頼りません。</p>
+
+  <section class="section">
+    <h2 class="section__title">テキストフィールド</h2>
+    <div class="demo grid-2">
+      <div class="field">
+        <input id="name" class="field__input" type="text" placeholder=" " autocomplete="name">
+        <label class="field__label" for="name">氏名</label>
+        <div class="field__help">表示名として使われます</div>
+      </div>
+
+      <div class="field" data-validate-wrap>
+        <input id="mail" class="field__input" type="email" placeholder=" " data-validate="email" autocomplete="email">
+        <label class="field__label" for="mail">メールアドレス</label>
+        <div class="field__help">例: name@example.com</div>
+      </div>
+
+      <div class="field">
+        <input id="company" class="field__input" type="text" placeholder=" " value="株式会社サンプル">
+        <label class="field__label" for="company">会社名</label>
+        <div class="field__help">入力済みの例</div>
+      </div>
+
+      <div class="field">
+        <input id="locked" class="field__input" type="text" placeholder=" " value="変更できません" disabled>
+        <label class="field__label" for="locked">ユーザーID</label>
+        <div class="field__help">無効な状態</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">文字数カウント・パスワード</h2>
+    <div class="demo grid-2">
+      <div class="field">
+        <input id="bio" class="field__input" type="text" placeholder=" " maxlength="40">
+        <label class="field__label" for="bio">自己紹介</label>
+        <div class="field__help" style="display:flex;justify-content:flex-end"><span data-count-for="bio">0 / 40</span></div>
+      </div>
+
+      <div class="field">
+        <input id="secret" class="field__input" type="password" placeholder=" " autocomplete="new-password">
+        <label class="field__label" for="secret">新しいパスワード</label>
+        <button class="icon-btn field__suffix" type="button" data-pw-toggle="secret" aria-pressed="false" aria-label="パスワードを表示">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <div class="field__help">8文字以上</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">セレクト（メニュー式）</h2>
+    <div class="demo grid-2">
+      <div class="field field--static">
+        <span class="field__caption" id="regionLbl">地域</span>
+        <div class="dd dd--block">
+          <button class="select" type="button" id="regionBtn" aria-labelledby="regionLbl regionVal" aria-controls="regionMenu" data-menu-toggle>
+            <span id="regionVal">日本</span>
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="menu menu--full" id="regionMenu" data-select data-target="regionVal">
+            <button class="menu__item" type="button" role="menuitemradio" aria-selected="true" data-value="日本">日本</button>
+            <button class="menu__item" type="button" role="menuitemradio" aria-selected="false" data-value="アメリカ">アメリカ</button>
+            <button class="menu__item" type="button" role="menuitemradio" aria-selected="false" data-value="イギリス">イギリス</button>
+            <button class="menu__item" type="button" role="menuitemradio" aria-selected="false" data-value="ドイツ">ドイツ</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field field--static">
+        <span class="field__caption" id="planLbl">プラン</span>
+        <div class="dd dd--block">
+          <button class="select" type="button" id="planBtn" aria-labelledby="planLbl planVal" aria-controls="planMenu" data-menu-toggle>
+            <span id="planVal">スタンダード</span>
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="menu menu--full" id="planMenu" data-select data-target="planVal">
+            <button class="menu__item" type="button" role="menuitemradio" aria-selected="false" data-value="フリー">フリー</button>
+            <button class="menu__item" type="button" role="menuitemradio" aria-selected="true" data-value="スタンダード">スタンダード</button>
+            <button class="menu__item" type="button" role="menuitemradio" aria-selected="false" data-value="ビジネス">ビジネス</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">日付</h2>
+    <div class="demo grid-2">
+      <div class="field" data-datepicker="dateDlg">
+        <input id="date" class="field__input" type="text" placeholder=" " readonly style="cursor:pointer">
+        <label class="field__label" for="date">開始日</label>
+        <div class="field__help">クリックしてカレンダーを開きます</div>
+      </div>
+    </div>
+
+    <dialog class="dlg" id="dateDlg" aria-label="日付を選択" style="width:auto">
+      <div class="cal">
+        <div class="cal__head">
+          <button class="icon-btn" type="button" data-cal-prev aria-label="前の月">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+          <span class="cal__title" aria-live="polite"></span>
+          <button class="icon-btn" type="button" data-cal-next aria-label="次の月">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="cal__week" aria-hidden="true"><span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span></div>
+        <div class="cal__grid"></div>
+        <div class="dlg__actions"><button class="btn btn--text" type="button" data-close-dialog>閉じる</button></div>
+      </div>
+    </dialog>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">検索バー</h2>
+    <div class="demo">
+      <label class="searchbar" style="max-width:none;background:var(--surface-2)">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input type="search" placeholder="ファイルを検索" aria-label="ファイルを検索">
+      </label>
+    </div>
+  </section>
+</main>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

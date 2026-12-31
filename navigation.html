@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal UI | タブ・ページ送り</title>
+<link rel="stylesheet" href="assets/base.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ui-theme')||'dark'}catch(e){}</script>
+</head>
+<body data-page="navigation">
+
+<main class="page" id="content">
+  <h1 class="page__title">タブ・ページ送り</h1>
+  <p class="page__lead">同じ階層の表示を切り替えるならタブ、長い一覧を分けるならページネーションを使います。</p>
+
+  <section class="section">
+    <h2 class="section__title">タブ</h2>
+    <div class="demo" data-tabs>
+      <div class="tabs" role="tablist" aria-label="プロジェクト">
+        <button class="tab" role="tab" type="button" id="tab-a" aria-controls="panel-a" aria-selected="true">概要</button>
+        <button class="tab" role="tab" type="button" id="tab-b" aria-controls="panel-b" aria-selected="false">メンバー</button>
+        <button class="tab" role="tab" type="button" id="tab-c" aria-controls="panel-c" aria-selected="false">
+          ファイル
+          <span class="badge">4</span>
+        </button>
+        <button class="tab" role="tab" type="button" id="tab-d" aria-controls="panel-d" aria-selected="false">設定</button>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="panel-a" aria-labelledby="tab-a">
+        <p class="muted" style="margin:0">プロジェクトの概要です。期限、担当者、進捗をここで確認します。</p>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="panel-b" aria-labelledby="tab-b" hidden>
+        <p class="muted" style="margin:0">メンバーの一覧と権限を表示します。</p>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="panel-c" aria-labelledby="tab-c" hidden>
+        <p class="muted" style="margin:0">共有されたファイルが4件あります。</p>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="panel-d" aria-labelledby="tab-d" hidden>
+        <p class="muted" style="margin:0">通知と公開範囲の設定です。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">ページネーション</h2>
+    <div class="demo row" style="justify-content:space-between">
+      <div class="pager" data-pager>
+        <button type="button" data-prev aria-label="前のページ">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <button type="button" data-num="1">1</button>
+        <button type="button" data-num="2">2</button>
+        <button type="button" data-num="3">3</button>
+        <button type="button" data-num="4">4</button>
+        <button type="button" data-num="5">5</button>
+        <button type="button" data-next aria-label="次のページ">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <span class="hint">1〜5ページ（デモ）</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">パンくず</h2>
+    <div class="demo">
+      <nav class="crumbs" aria-label="現在の場所">
+        <a href="#">ホーム</a><span aria-hidden="true">/</span>
+        <a href="#">プロジェクト</a><span aria-hidden="true">/</span>
+        <span aria-current="page">デザインシステム</span>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">下部ナビゲーション（小さい画面向け）</h2>
+    <div class="demo">
+      <nav class="bottom-nav" aria-label="主要メニュー">
+        <button class="bottom-nav__item" type="button" aria-current="page">
+          <span class="pill"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span>
+          ホーム
+        </button>
+        <button class="bottom-nav__item" type="button">
+          <span class="pill"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>
+          検索
+        </button>
+        <button class="bottom-nav__item" type="button">
+          <span class="pill"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+          一覧
+        </button>
+        <button class="bottom-nav__item" type="button">
+          <span class="pill"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
+          マイページ
+        </button>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
