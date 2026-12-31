@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central UI | 追加コンポーネント</title>
+<link rel="stylesheet" href="dist/central-ui.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ui-theme')||'dark'}catch(e){}</script>
+</head>
+<body data-page="extras" data-shell>
+
+<main class="page" id="content">
+  <h1 class="page__title">追加コンポーネント</h1>
+  <p class="page__lead">よく使う部品を10種類まとめました。動きは既存のばね・なめらかの変数を使い、ホバーで位置が動くものは作っていません。</p>
+
+  <section class="section">
+    <h2 class="section__title">1. アコーディオン</h2>
+    <div class="demo">
+      <div class="acc" style="width:100%">
+        <div class="acc__item is-open">
+          <button class="acc__head" type="button" id="acc-h1" aria-expanded="true" aria-controls="acc-p1">配送について<svg class="i acc__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="acc__panel" id="acc-p1" role="region" aria-labelledby="acc-h1"><div class="acc__body">通常は2〜3営業日でお届けします。離島などは別途日数がかかる場合があります。</div></div>
+        </div>
+        <div class="acc__item">
+          <button class="acc__head" type="button" id="acc-h2" aria-expanded="false" aria-controls="acc-p2">返品の条件<svg class="i acc__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="acc__panel" id="acc-p2" role="region" aria-labelledby="acc-h2"><div class="acc__body">到着後7日以内であれば、未使用に限り返品できます。</div></div>
+        </div>
+        <div class="acc__item">
+          <button class="acc__head" type="button" id="acc-h3" aria-expanded="false" aria-controls="acc-p3">支払い方法<svg class="i acc__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="acc__panel" id="acc-p3" role="region" aria-labelledby="acc-h3"><div class="acc__body">クレジットカード、銀行振込、コンビニ払いに対応しています。</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">2. ステッパー</h2>
+    <div class="demo">
+      <div class="stp" style="width:100%">
+        <div class="stp__rail" id="stpRail"></div>
+        <p class="stp__msg is-in" id="stpMsg" aria-live="polite"></p>
+        <div class="stp__actions">
+          <button class="btn btn--text" type="button" id="stpPrev">戻る</button>
+          <button class="btn btn--filled" type="button" id="stpNext">次へ</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">3. 星評価</h2>
+    <div class="demo col" style="gap:10px">
+      <div class="rate" role="radiogroup" aria-label="評価" id="rate">
+        <button type="button" role="radio" aria-checked="false" aria-label="1つ星" data-v="1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></svg></button>
+        <button type="button" role="radio" aria-checked="false" aria-label="2つ星" data-v="2"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></svg></button>
+        <button type="button" role="radio" aria-checked="false" aria-label="3つ星" data-v="3"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></svg></button>
+        <button type="button" role="radio" aria-checked="false" aria-label="4つ星" data-v="4"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></svg></button>
+        <button type="button" role="radio" aria-checked="false" aria-label="5つ星" data-v="5"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></svg></button>
+      </div>
+      <span class="hint" id="rateText">未評価</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">4. タイムライン</h2>
+    <div class="demo">
+      <ol class="tl" style="width:100%">
+        <li class="tl__item" style="--i:0"><span class="tl__dot"></span><div class="tl__time">2026年12月28日 09:10</div><div class="tl__text">注文を受け付けました</div></li>
+        <li class="tl__item" style="--i:1"><span class="tl__dot"></span><div class="tl__time">2026年12月29日 14:30</div><div class="tl__text">商品を梱包しました</div></li>
+        <li class="tl__item" style="--i:2"><span class="tl__dot"></span><div class="tl__time">2026年12月30日 18:05</div><div class="tl__text">配送業者に引き渡しました</div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">5. カルーセル</h2>
+    <div class="demo">
+      <div style="width:100%">
+        <div class="car__track" id="carTrack" tabindex="0" aria-label="写真の一覧">
+          <div class="car__slide" style="--c:#0b57d0">1 枚目</div>
+          <div class="car__slide" style="--c:#0d7a72">2 枚目</div>
+          <div class="car__slide" style="--c:#b06000">3 枚目</div>
+          <div class="car__slide" style="--c:#7b4ea3">4 枚目</div>
+        </div>
+        <div class="car__bar">
+          <button class="icon-btn" type="button" id="carPrev" aria-label="前へ"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <div class="car__dots" id="carDots"></div>
+          <button class="icon-btn" type="button" id="carNext" aria-label="次へ"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">6. ファイルドロップ</h2>
+    <div class="demo col" style="gap:0;width:100%">
+      <label class="drop" id="drop">
+        <input type="file" id="dropInput" multiple hidden>
+        <span class="drop__icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+        <span class="drop__title">ファイルをここにドロップ</span>
+        <span class="hint">またはクリックして選択（1ファイル 10MB まで）</span>
+      </label>
+      <ul class="drop__list" id="dropList" aria-live="polite"></ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">7. カラースウォッチ</h2>
+    <div class="demo col" style="gap:8px">
+      <div class="swatches" role="radiogroup" aria-label="テーマの色" id="swatches">
+        <button class="swatch" type="button" role="radio" aria-checked="true" aria-label="青" style="--c:#0b57d0"></button>
+        <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="緑" style="--c:#0d7a72"></button>
+        <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="黄緑" style="--c:#188038"></button>
+        <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="橙" style="--c:#b06000"></button>
+        <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="赤" style="--c:#c5221f"></button>
+        <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="紫" style="--c:#7b4ea3"></button>
+      </div>
+      <span class="hint">選んだ色: <strong id="swName">青</strong></span>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">8. タグ入力</h2>
+    <div class="demo">
+      <div class="tagin" id="tagin" style="width:100%">
+        <span class="tagin__chip"><span>デザイン</span><button type="button" aria-label="デザインを削除"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+        <span class="tagin__chip"><span>Web</span><button type="button" aria-label="Webを削除"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+        <input class="tagin__input" id="tagInput" placeholder="タグを入力して Enter" aria-label="タグを入力">
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">9. ツリービュー</h2>
+    <div class="demo">
+      <div class="tree" style="width:100%">
+        <details open>
+          <summary class="tree__row"><svg class="i tree__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>プロジェクト</span></summary>
+          <div class="tree__kids">
+            <details open>
+              <summary class="tree__row"><svg class="i tree__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>assets</span></summary>
+              <div class="tree__kids">
+                <div class="tree__leaf"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/></svg>base.css</div>
+                <div class="tree__leaf"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/></svg>app.js</div>
+              </div>
+            </details>
+            <details>
+              <summary class="tree__row"><svg class="i tree__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>画面</span></summary>
+              <div class="tree__kids">
+                <div class="tree__leaf"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/></svg>index.html</div>
+                <div class="tree__leaf"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/></svg>settings.html</div>
+              </div>
+            </details>
+            <div class="tree__leaf"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/></svg>README.md</div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">10. 数量入力</h2>
+    <div class="demo">
+      <div class="qty" aria-label="数量">
+        <button type="button" id="qtyMinus" data-d="-1" aria-label="減らす" disabled>−</button>
+        <output class="qty__val" id="qtyVal" aria-live="polite">1</output>
+        <button type="button" id="qtyPlus" data-d="1" aria-label="増やす">+</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="dist/central-ui.js" defer></script>
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var CHECK = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
+
+  // 1. アコーディオン
+  $$('.acc__head').forEach(function (h) {
+    h.addEventListener('click', function () {
+      var open = h.parentNode.classList.toggle('is-open');
+      h.setAttribute('aria-expanded', String(open));
+    });
+  });
+
+  // 2. ステッパー
+  var steps = ['入力', '確認', '完了'];
+  var msgs = ['氏名と住所を入力してください', '入力内容を確認してください', '申し込みが完了しました'];
+  var rail = $('#stpRail'), msg = $('#stpMsg'), prevB = $('#stpPrev'), nextB = $('#stpNext'), cur = 0;
+  rail.innerHTML = '<span class="stp__fill" id="stpFill"></span>' + steps.map(function (s) {
+    return '<div class="stp__step"><span class="stp__dot"></span><span class="stp__label"></span></div>';
+  }).join('');
+  rail.querySelectorAll('.stp__label').forEach(function (el, i) { el.textContent = steps[i]; });
+  function paintStp() {
+    rail.querySelectorAll('.stp__step').forEach(function (el, i) {
+      el.classList.toggle('is-done', i < cur);
+      el.classList.toggle('is-current', i === cur);
+      el.querySelector('.stp__dot').innerHTML = i < cur ? CHECK : String(i + 1);
+    });
+    $('#stpFill').style.width = 'calc((100% - 80px) * ' + (cur / (steps.length - 1)) + ')';
+    msg.textContent = msgs[cur];
+    msg.classList.remove('is-in');
+    void msg.offsetWidth;
+    msg.classList.add('is-in');
+    prevB.disabled = cur === 0;
+    nextB.disabled = cur === steps.length - 1;
+    nextB.textContent = cur === steps.length - 2 ? '申し込む' : '次へ';
+  }
+  prevB.addEventListener('click', function () { if (cur > 0) { cur--; paintStp(); } });
+  nextB.addEventListener('click', function () { if (cur < steps.length - 1) { cur++; paintStp(); } });
+  paintStp();
+
+  // 3. 星評価
+  var stars = $$('#rate button'), rateText = $('#rateText'), rating = 0;
+  var labels = ['未評価', 'やや不満', 'ふつう', '良い', 'とても良い', '非常に満足'];
+  function paintRate() {
+    stars.forEach(function (b, i) { b.classList.toggle('is-on', i < rating); b.setAttribute('aria-checked', String(i === rating - 1)); });
+    rateText.textContent = labels[rating] + (rating ? '（' + rating + ' / 5）' : '');
+  }
+  stars.forEach(function (b, i) {
+    b.addEventListener('click', function () {
+      rating = i + 1;
+      paintRate();
+      b.classList.remove('is-pop');
+      void b.offsetWidth;
+      b.classList.add('is-pop');
+    });
+  });
+
+  // 5. カルーセル
+  var track = $('#carTrack'), slides = $$('.car__slide'), dotsBox = $('#carDots');
+  slides.forEach(function (_, i) {
+    var d = document.createElement('button');
+    d.type = 'button';
+    d.className = 'car__dot';
+    d.setAttribute('aria-label', (i + 1) + '枚目へ');
+    d.addEventListener('click', function () { go(i); });
+    dotsBox.appendChild(d);
+  });
+  function step() { return slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : 1; }
+  function idx() { return Math.round(track.scrollLeft / step()); }
+  function go(i) {
+    i = Math.min(Math.max(i, 0), slides.length - 1);
+    track.scrollTo({ left: slides[i].offsetLeft, behavior: 'smooth' });
+    paintCar(i);
+  }
+  function paintCar(i) {
+    $$('.car__dot').forEach(function (d, n) { d.classList.toggle('is-on', n === i); });
+  }
+  track.addEventListener('scroll', function () { paintCar(idx()); });
+  $('#carPrev').addEventListener('click', function () { go(idx() - 1); });
+  $('#carNext').addEventListener('click', function () { go(idx() + 1); });
+  paintCar(0);
+
+  // 6. ファイルドロップ
+  var drop = $('#drop'), inp = $('#dropInput'), dl = $('#dropList');
+  function addFiles(files) {
+    Array.prototype.forEach.call(files, function (f) {
+      var li = document.createElement('li');
+      li.className = 'drop__file';
+      var name = document.createElement('span');
+      name.className = 'drop__name';
+      name.textContent = f.name;
+      var size = document.createElement('span');
+      size.className = 'hint';
+      size.textContent = (f.size / 1024).toFixed(0) + ' KB';
+      li.appendChild(name);
+      li.appendChild(size);
+      dl.appendChild(li);
+    });
+  }
+  inp.addEventListener('change', function () { addFiles(inp.files); inp.value = ''; });
+  ['dragenter', 'dragover'].forEach(function (t) {
+    drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add('is-over'); });
+  });
+  ['dragleave', 'drop'].forEach(function (t) {
+    drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.remove('is-over'); });
+  });
+  drop.addEventListener('drop', function (e) { addFiles(e.dataTransfer.files); });
+
+  // 7. カラースウォッチ
+  var sws = $$('#swatches .swatch');
+  sws.forEach(function (b) {
+    b.addEventListener('click', function () {
+      sws.forEach(function (x) { x.setAttribute('aria-checked', String(x === b)); });
+      $('#swName').textContent = b.getAttribute('aria-label');
+    });
+  });
+
+  // 8. タグ入力
+  var tin = $('#tagin'), tinp = $('#tagInput');
+  function tagNames() {
+    return Array.prototype.map.call(tin.querySelectorAll('.tagin__chip > span:first-child'), function (s) { return s.textContent; });
+  }
+  function addTag(t) {
+    t = t.trim();
+    if (!t || tagNames().indexOf(t) > -1) return;
+    var chip = document.createElement('span');
+    chip.className = 'tagin__chip';
+    var label = document.createElement('span');
+    label.textContent = t;
+    var del = document.createElement('button');
+    del.type = 'button';
+    del.setAttribute('aria-label', t + 'を削除');
+    del.innerHTML = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    del.addEventListener('click', function () { chip.remove(); });
+    chip.appendChild(label);
+    chip.appendChild(del);
+    tin.insertBefore(chip, tinp);
+  }
+  tinp.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      addTag(tinp.value);
+      tinp.value = '';
+    } else if (e.key === 'Backspace' && tinp.value === '') {
+      var chips = tin.querySelectorAll('.tagin__chip');
+      if (chips.length) chips[chips.length - 1].remove();
+    }
+  });
+  tin.querySelectorAll('.tagin__chip button').forEach(function (b) {
+    b.addEventListener('click', function () { b.parentNode.remove(); });
+  });
+
+  // 10. 数量入力
+  var qv = $('#qtyVal'), qn = 1;
+  $$('.qty [data-d]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var nv = Math.min(99, Math.max(1, qn + Number(b.dataset.d)));
+      if (nv === qn) return;
+      qn = nv;
+      qv.textContent = String(qn);
+      $('#qtyMinus').disabled = qn === 1;
+      $('#qtyPlus').disabled = qn === 99;
+      qv.classList.remove('is-bump');
+      void qv.offsetWidth;
+      qv.classList.add('is-bump');
+    });
+  });
+})();
+</script>
+</body>
+</html>

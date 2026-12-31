@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Universal UI | ダイアログ・通知</title>
-<link rel="stylesheet" href="assets/base.css">
+<title>Central UI | ダイアログ・通知</title>
+<link rel="stylesheet" href="dist/central-ui.css">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ui-theme')||'dark'}catch(e){}</script>
 </head>
-<body data-page="feedback">
+<body data-page="feedback" data-shell>
 
 <main class="page" id="content">
   <h1 class="page__title">ダイアログ・通知</h1>
@@ -57,8 +57,10 @@
 
   <section class="section">
     <h2 class="section__title">ボトムシート</h2>
+    <p class="hint" style="margin:-4px 0 12px">上端（つまみやタイトル）を指で動かすと、シートが指に追従します。離すと、閉じる・途中・全開のどれかに止まります。</p>
     <div class="demo row">
       <button class="btn btn--tonal" type="button" data-open-sheet="sheet1">共有の方法を選ぶ</button>
+      <button class="btn btn--tonal" type="button" data-open-sheet="sheet2">再生中の曲を開く</button>
     </div>
     <div class="sheet" id="sheet1" role="dialog" aria-labelledby="sheet1Title" aria-modal="true">
       <div class="sheet__handle" aria-hidden="true"></div>
@@ -78,6 +80,63 @@
         </button>
       </div>
     </div>
+    <div class="sheet" id="sheet2" data-peek="128" role="dialog" aria-labelledby="sheet2Title">
+      <div class="sheet__handle" aria-hidden="true"></div>
+      <h2 class="sheet__title" id="sheet2Title">再生中</h2>
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
+        <span class="avatar" style="--c:#7b4ea3;width:56px;height:56px">♪</span>
+        <span style="min-width:0;flex:1"><span style="display:block;font-size:15px;font-weight:600">星あかり</span><span class="hint" style="display:block">ランダムな曲</span></span>
+      </div>
+      <div class="prog"><div class="prog__bar" style="width:38%"></div></div>
+      <div class="row" style="justify-content:space-between;margin-top:18px">
+        <button class="icon-btn" type="button" aria-label="前の曲"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v12M18 6l-8 6 8 6z"/></svg></button>
+        <button class="btn btn--filled" type="button" aria-label="一時停止"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+        <button class="icon-btn" type="button" aria-label="次の曲"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6v12M6 6l8 6-8 6z"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">共有モーダル</h2>
+    <div class="demo row">
+      <button class="btn btn--filled" type="button" data-open-dialog="shareDlg">共有する</button>
+    </div>
+    <dialog class="dlg share-dlg" id="shareDlg" aria-labelledby="shareTitle">
+      <h2 class="dlg__title" id="shareTitle">「企画書」を共有</h2>
+      <p class="dlg__body">リンクを知っている人、または招待した人が開けます。</p>
+
+      <div class="share-link" style="margin-top:18px">
+        <span class="share-link__url" id="shareUrl">https://example.com/doc/planning-2026</span>
+        <button class="btn btn--tonal btn--sm share-copy" type="button" id="shareCopy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>リンクをコピー</span></button>
+      </div>
+
+      <div class="share-h">アクセス権</div>
+      <div class="share-access">
+        <span class="share-access__label" id="shareAccessLabel">リンクを知っている人は閲覧できます</span>
+        <div class="seg" data-single role="group" aria-label="アクセス権">
+          <button type="button" aria-pressed="true" data-role-text="リンクを知っている人は閲覧できます">閲覧</button>
+          <button type="button" aria-pressed="false" data-role-text="リンクを知っている人はコメントできます">コメント</button>
+          <button type="button" aria-pressed="false" data-role-text="リンクを知っている人は編集できます">編集</button>
+        </div>
+      </div>
+
+      <div class="share-h">メールで招待</div>
+      <div class="share-invite" id="shareInvite">
+        <input id="shareInput" type="email" placeholder="メールアドレスを入力して Enter" aria-label="招待するメールアドレス">
+      </div>
+
+      <div class="share-h">メンバー</div>
+      <ul class="share-people" id="sharePeople">
+        <li class="share-person" style="--i:0"><span class="avatar" style="--c:#0d7a72">佐</span><span class="share-person__text"><span class="share-person__name">佐藤 美咲（自分）</span><span class="share-person__mail">misaki@example.com</span></span><span class="share-person__role">オーナー</span></li>
+        <li class="share-person" style="--i:1"><span class="avatar" style="--c:#188038">田</span><span class="share-person__text"><span class="share-person__name">田中 健太</span><span class="share-person__mail">kenta@example.com</span></span><span class="share-person__role">編集者</span></li>
+        <li class="share-person" style="--i:2"><span class="avatar" style="--c:#b06000">鈴</span><span class="share-person__text"><span class="share-person__name">鈴木 あかり</span><span class="share-person__mail">akari@example.com</span></span><span class="share-person__role">閲覧者</span></li>
+      </ul>
+
+      <div class="dlg__actions">
+        <button class="btn btn--text" type="button" data-close-dialog>閉じる</button>
+        <button class="btn btn--filled" type="button" id="shareSend" data-close-dialog>招待を送る</button>
+      </div>
+    </dialog>
   </section>
 
   <section class="section">
@@ -116,7 +175,7 @@
   </section>
 </main>
 
-<script src="assets/app.js" defer></script>
+<script src="dist/central-ui.js" defer></script>
 <script>
 (function () {
   // 「削除」「作成」を押したら完了の通知を出す
@@ -131,6 +190,72 @@
       var action = b.dataset.snackAction;
       window.showSnack(b.dataset.snackBtn, action, action ? function () { window.showSnack('元に戻しました'); } : null);
     });
+  });
+})();
+</script>
+<script>
+(function () {
+  var copyBtn = document.getElementById('shareCopy');
+  var url = document.getElementById('shareUrl').textContent;
+  var label = copyBtn.querySelector('span');
+  var timer = null;
+  function copyText(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return fallback(t); });
+    return Promise.resolve(fallback(t));
+  }
+  function fallback(t) {
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+  copyBtn.addEventListener('click', function () {
+    copyText(url).then(function (ok) {
+      if (!ok) { window.showSnack && window.showSnack('コピーできませんでした。URLを選んでコピーしてください'); return; }
+      copyBtn.classList.add('is-done');
+      label.textContent = 'コピーしました';
+      clearTimeout(timer);
+      timer = setTimeout(function () { copyBtn.classList.remove('is-done'); label.textContent = 'リンクをコピー'; }, 1800);
+    });
+  });
+
+  // アクセス権: 選んだ内容を文言に反映する
+  var segs = document.querySelectorAll('.share-dlg .seg button');
+  var accessLabel = document.getElementById('shareAccessLabel');
+  segs.forEach(function (b) {
+    b.addEventListener('click', function () { accessLabel.textContent = b.dataset.roleText; });
+  });
+
+  // 招待: メールアドレスを Enter で一覧に追加（チップ）
+  var invite = document.getElementById('shareInvite');
+  var input = document.getElementById('shareInput');
+  var pending = [];
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  input.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    var v = input.value.trim();
+    if (!v) return;
+    if (!EMAIL.test(v)) { window.showSnack && window.showSnack('メールアドレスの形式が正しくありません'); return; }
+    if (pending.indexOf(v) > -1) { input.value = ''; return; }
+    pending.push(v);
+    var chip = document.createElement('span');
+    chip.className = 'tagin__chip';
+    chip.innerHTML = '<span></span><button type="button" aria-label="削除"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+    chip.querySelector('span').textContent = v;
+    chip.querySelector('button').addEventListener('click', function () {
+      pending.splice(pending.indexOf(v), 1);
+      chip.remove();
+    });
+    invite.insertBefore(chip, input);
+    input.value = '';
+  });
+  document.getElementById('shareSend').addEventListener('click', function () {
+    if (window.showSnack) window.showSnack(pending.length ? pending.length + ' 件の招待を送りました' : '共有の設定を保存しました');
+    pending = [];
+    Array.prototype.forEach.call(invite.querySelectorAll('.tagin__chip'), function (c) { c.remove(); });
   });
 })();
 </script>

@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Universal UI | 設定</title>
-<link rel="stylesheet" href="assets/base.css">
+<title>Central UI | 設定</title>
+<link rel="stylesheet" href="dist/central-ui.css">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ui-theme')||'dark'}catch(e){}</script>
 </head>
-<body data-page="settings">
+<body data-page="settings" data-shell>
 
 <main class="page" id="content">
   <h1 class="page__title">設定</h1>
@@ -19,10 +19,10 @@
       <ul class="list">
         <li>
           <button class="li li--button" type="button" data-open-dialog="accountDlg">
-            <span class="avatar avatar--lg" style="--c:#0d7a72" id="curAvatar">佐</span>
+            <span class="avatar avatar--lg" style="--c:#0d7a72" data-acct-avatar>佐</span>
             <span class="li__text">
-              <span class="li__title" style="display:block" id="curName">佐藤 美咲</span>
-              <span class="li__sub" style="display:block" id="curMail">misaki@example.com</span>
+              <span class="li__title" style="display:block" data-acct-name>佐藤 美咲</span>
+              <span class="li__sub" style="display:block" data-acct-mail>misaki@example.com</span>
             </span>
             <span class="li__meta">切り替え</span>
           </button>
@@ -79,32 +79,25 @@
     </div>
   </section>
 
-  <!-- アカウント切り替え -->
-  <dialog class="dlg" id="accountDlg" aria-labelledby="accountTitle">
-    <h2 class="dlg__title" id="accountTitle">アカウントを選択</h2>
-    <fieldset style="border:0;margin:0;padding:0">
-      <legend class="hint" style="padding:0;margin-bottom:8px">使用するアカウント</legend>
-      <div class="col" style="gap:4px">
-        <label class="li" style="padding:8px 12px;border-radius:var(--r-sm);cursor:pointer">
-          <span class="avatar" style="--c:#0d7a72">佐</span>
-          <span class="li__text"><span class="li__title" style="display:block">佐藤 美咲</span><span class="li__sub" style="display:block">misaki@example.com</span></span>
-          <input type="radio" class="rd" name="acct" value="佐藤 美咲" data-mail="misaki@example.com" data-color="#0d7a72" data-initial="佐" checked>
-        </label>
-        <label class="li" style="padding:8px 12px;border-radius:var(--r-sm);cursor:pointer">
-          <span class="avatar" style="--c:#188038">田</span>
-          <span class="li__text"><span class="li__title" style="display:block">田中 健太</span><span class="li__sub" style="display:block">kenta@example.com</span></span>
-          <input type="radio" class="rd" name="acct" value="田中 健太" data-mail="kenta@example.com" data-color="#188038" data-initial="田">
-        </label>
-        <label class="li" style="padding:8px 12px;border-radius:var(--r-sm);cursor:pointer">
-          <span class="avatar" style="--c:#b06000">鈴</span>
-          <span class="li__text"><span class="li__title" style="display:block">鈴木 あかり</span><span class="li__sub" style="display:block">akari@example.com</span></span>
-          <input type="radio" class="rd" name="acct" value="鈴木 あかり" data-mail="akari@example.com" data-color="#b06000" data-initial="鈴">
-        </label>
-      </div>
-    </fieldset>
+  <!-- アカウント切り替え（選択の印はなく、押すとすぐ切り替わる） -->
+  <dialog class="dlg acct-dlg" id="accountDlg" aria-labelledby="accountTitle">
+    <h2 class="dlg__title" id="accountTitle">アカウントを切り替え</h2>
+    <p class="dlg__body" style="margin-bottom:16px">切り替えたいアカウントを押してください。</p>
+    <div class="acct-current">
+      <span class="avatar" style="--c:#0d7a72" data-acct-avatar>佐</span>
+      <span class="acct-current__text">
+        <span class="acct-current__name" data-acct-name>佐藤 美咲</span>
+        <span class="acct-current__mail" data-acct-mail>misaki@example.com</span>
+        <span class="acct-current__role" data-acct-role>管理者</span>
+      </span>
+    </div>
+    <div class="acct-list" id="acctList" data-acct-list></div>
+    <button class="acct-add" type="button" id="acctAdd">
+      <span class="acct-add__icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+      <span>別のアカウントを追加</span>
+    </button>
     <div class="dlg__actions">
-      <button class="btn btn--text" type="button" data-close-dialog>キャンセル</button>
-      <button class="btn btn--filled" type="button" id="accountApply" data-close-dialog>切り替える</button>
+      <button class="btn btn--text" type="button" id="acctClose" data-close-dialog>閉じる</button>
     </div>
   </dialog>
 
@@ -119,20 +112,46 @@
   </dialog>
 </main>
 
-<script src="assets/app.js" defer></script>
+<script src="dist/central-ui.js" defer></script>
 <script>
 (function () {
-  // アカウント切り替えの適用
-  var apply = document.getElementById('accountApply');
-  apply.addEventListener('click', function () {
-    var checked = document.querySelector('input[name="acct"]:checked');
-    if (!checked) return;
-    document.getElementById('curName').textContent = checked.value;
-    document.getElementById('curMail').textContent = checked.dataset.mail;
-    var av = document.getElementById('curAvatar');
-    av.textContent = checked.dataset.initial;
-    av.style.setProperty('--c', checked.dataset.color);
-    window.showSnack('アカウントを切り替えました');
+  // アカウント: 共通の保存先（central-ui.js の CentralUI.account）を使う。押すと広がってから切り替わる
+  document.addEventListener('DOMContentLoaded', function () {
+    var A = window.CentralUI.account;
+    var list = document.getElementById('acctList');
+    function paintList() {
+      var cur = A.current();
+      list.innerHTML = '';
+      A.list().forEach(function (a, i) {
+        if (a.id === cur.id) return;
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'acct-row';
+        b.style.animationDelay = (list.children.length * 70) + 'ms';
+        b.innerHTML = '<span class="avatar"></span>' +
+          '<span class="acct-row__text"><span class="acct-row__name"></span><span class="acct-row__mail"></span></span>' +
+          '<span class="acct-row__go">切り替え</span>';
+        var av = b.querySelector('.avatar');
+        av.textContent = a.initial;
+        av.style.setProperty('--c', a.color);
+        b.querySelector('.acct-row__name').textContent = a.name;
+        b.querySelector('.acct-row__mail').textContent = a.mail;
+        b.addEventListener('click', function () {
+          if (b.classList.contains('is-leaving')) return;
+          b.classList.add('is-leaving');
+          setTimeout(function () {
+            document.getElementById('acctClose').click();
+            A.switchTo(a.id, b.querySelector('.avatar'));
+          }, 280);
+        });
+        list.appendChild(b);
+      });
+    }
+    A.onChange(paintList);
+    paintList();
+    document.getElementById('acctAdd').addEventListener('click', function () {
+      window.showSnack('アカウントの追加は準備中です');
+    });
   });
 
   // data-snack-msg を持つボタン・ダイアログ操作で通知

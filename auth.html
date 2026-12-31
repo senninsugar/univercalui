@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Universal UI | 認証</title>
-<link rel="stylesheet" href="assets/base.css">
+<title>Central UI | 認証</title>
+<link rel="stylesheet" href="dist/central-ui.css">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ui-theme')||'dark'}catch(e){}</script>
 </head>
-<body data-page="auth">
+<body data-page="auth" data-shell>
 
 <main class="page" id="content">
   <h1 class="page__title">認証</h1>
@@ -18,7 +18,7 @@
     <div class="auth-card">
       <div class="auth-logo" aria-hidden="true">U</div>
       <h2 class="auth-title">ログイン</h2>
-      <p class="auth-sub">Universal UI アカウントを使用</p>
+      <p class="auth-sub">Central UI アカウントを使用</p>
 
       <form id="loginForm" class="col" novalidate>
         <div class="field">
@@ -38,23 +38,12 @@
 
         <div class="field">
           <span class="field__caption">利用規約</span>
-          <div class="terms" id="termsBox" tabindex="0" aria-label="利用規約">
-            <p>この利用規約は、Universal UI のサービス利用に関する条件を定めるものです。</p>
-            <h3>第1条（適用）</h3>
-            <p>本規約は、利用者とサービス提供者の間に適用される条件です。利用者はサービスを利用することで本規約に同意したものとみなされます。</p>
-            <h3>第2条（アカウント）</h3>
-            <p>利用者は、登録した情報を正確に保ち、認証情報を第三者に渡さないものとします。</p>
-            <h3>第3条（禁止事項）</h3>
-            <p>法令に違反する行為、他の利用者の権利を侵害する行為、サービスの運営を妨げる行為を禁止します。</p>
-            <h3>第4条（変更）</h3>
-            <p>本規約は、必要に応じて変更することがあります。変更後も利用を続ける場合、変更後の規約に同意したものとみなします。</p>
-            <p>（ここまでがデモ用の本文です。スクロールして一番下まで読むと同意できます）</p>
-          </div>
-          <label class="opt" style="margin-top:8px">
+          <button class="btn btn--tonal btn--block" type="button" id="termsOpen" data-open-dialog="termsDlg">利用規約を読む</button>
+          <label class="opt" style="margin-top:10px">
             <input type="checkbox" class="cb" id="terms" disabled>
             <span>利用規約とプライバシーポリシーに同意します</span>
           </label>
-          <div class="hint" id="termsHint">最後まで読むと同意のチェックが有効になります</div>
+          <div class="hint" id="termsHint">利用規約を開いて最後まで読むと、同意できます</div>
         </div>
 
         <div class="auth-actions">
@@ -95,9 +84,30 @@
       </div>
     </div>
   </dialog>
+  <!-- 利用規約（モーダル）: 一番下まで読むと同意できる -->
+  <dialog class="dlg terms-dlg" id="termsDlg" aria-labelledby="termsTitle">
+    <h2 class="dlg__title" id="termsTitle">利用規約</h2>
+    <div class="terms" id="termsBox" tabindex="0" aria-label="利用規約の本文">
+            <p>この利用規約は、Central UI のサービス利用に関する条件を定めるものです。</p>
+            <h3>第1条（適用）</h3>
+            <p>本規約は、利用者とサービス提供者の間に適用される条件です。利用者はサービスを利用することで本規約に同意したものとみなされます。</p>
+            <h3>第2条（アカウント）</h3>
+            <p>利用者は、登録した情報を正確に保ち、認証情報を第三者に渡さないものとします。</p>
+            <h3>第3条（禁止事項）</h3>
+            <p>法令に違反する行為、他の利用者の権利を侵害する行為、サービスの運営を妨げる行為を禁止します。</p>
+            <h3>第4条（変更）</h3>
+            <p>本規約は、必要に応じて変更することがあります。変更後も利用を続ける場合、変更後の規約に同意したものとみなします。</p>
+            <p>（ここまでがデモ用の本文です。スクロールして一番下まで読むと同意できます）</p>
+          </div>
+    <p class="hint" id="termsDlgHint" style="margin-top:10px">一番下まで読むと、同意できます</p>
+    <div class="dlg__actions">
+      <button class="btn btn--text" type="button" data-close-dialog>閉じる</button>
+      <button class="btn btn--filled" type="button" id="termsAgree" data-close-dialog disabled>同意する</button>
+    </div>
+  </dialog>
 </main>
 
-<script src="assets/app.js" defer></script>
+<script src="dist/central-ui.js" defer></script>
 <script>
 (function () {
   var form = document.getElementById('loginForm');
@@ -120,19 +130,27 @@
 
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  // 利用規約: 一番下まで読んだら同意できる
+  // 利用規約（モーダル）: 一番下まで読んだら「同意する」を有効にする
+  var termsDlgHint = document.getElementById('termsDlgHint');
+  var termsAgree = document.getElementById('termsAgree');
   function checkTermsScroll() {
     if (termsRead) return;
     if (termsBox.scrollTop + termsBox.clientHeight >= termsBox.scrollHeight - 4) {
       termsRead = true;
-      terms.disabled = false;
-      termsHint.textContent = '同意するにはチェックを入れてください';
-      validate();
+      termsAgree.disabled = false;
+      termsDlgHint.textContent = '最後まで読みました。同意する場合は「同意する」を押してください';
     }
   }
   termsBox.addEventListener('scroll', checkTermsScroll);
-  // 本文が短く、スクロールできない場合は最初から読了扱い
-  if (termsBox.scrollHeight <= termsBox.clientHeight) checkTermsScroll();
+  document.getElementById('termsOpen').addEventListener('click', function () {
+    setTimeout(function () { termsBox.scrollTop = 0; checkTermsScroll(); }, 60);
+  });
+  termsAgree.addEventListener('click', function () {
+    terms.disabled = false;
+    terms.checked = true;
+    termsHint.textContent = '利用規約に同意しました';
+    validate();
+  });
 
   function validate() {
     var ok = EMAIL_RE.test(email.value) && pw.value.length >= 8 && terms.checked && !terms.disabled;

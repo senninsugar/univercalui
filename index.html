@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Universal UI | ホーム</title>
-<link rel="stylesheet" href="assets/base.css">
+<title>Central UI | ホーム</title>
+<link rel="stylesheet" href="dist/central-ui.css">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ui-theme')||'dark'}catch(e){}</script>
 </head>
-<body data-page="index">
+<body data-page="index" data-shell>
 
 <main class="page" id="content">
-  <h1 class="page__title">Universal UI</h1>
+  <h1 class="page__title">Central UI</h1>
   <p class="page__lead">機能ごとにページを分けたコンポーネント集です。左のメニューか下のカードから開けます。画面右上の検索欄でページを絞り込めます（キーボードの / でも移動できます）。</p>
 
-  <section class="section">
+  <section class="section" id="screens">
     <h2 class="section__title">画面</h2>
     <div class="cards">
       <a class="card card--outlined card--clickable" href="auth.html">
@@ -31,7 +31,7 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="components">
     <h2 class="section__title">コンポーネント</h2>
     <div class="cards">
       <a class="card card--outlined card--clickable" href="buttons.html">
@@ -66,10 +66,14 @@
         <div class="card__title">リスト・表・カード</div>
         <div class="card__text">リスト、並べ替え可能な表、カード、アバター、バッジ、タグ。</div>
       </a>
+      <a class="card card--outlined card--clickable" href="extras.html">
+        <div class="card__title">追加コンポーネント</div>
+        <div class="card__text">アコーディオン、ステッパー、星評価、タイムライン、カルーセル、ファイルドロップ、色選択、タグ入力、ツリー、数量入力。</div>
+      </a>
     </div>
   </section>
 </main>
 
-<script src="assets/app.js" defer></script>
+<script src="dist/central-ui.js" defer></script>
 </body>
 </html>

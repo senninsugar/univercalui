@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Universal UI | ボタン</title>
-<link rel="stylesheet" href="assets/base.css">
+<title>Central UI | ボタン</title>
+<link rel="stylesheet" href="dist/central-ui.css">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ui-theme')||'dark'}catch(e){}</script>
 </head>
-<body data-page="buttons">
+<body data-page="buttons" data-shell>
 
 <main class="page" id="content">
   <h1 class="page__title">ボタン</h1>
@@ -93,9 +93,18 @@
   <section class="section">
     <h2 class="section__title">フローティングボタン</h2>
     <div class="demo row">
-      <button class="float" type="button" aria-label="作成">
-        <svg class="i" style="width:24px;height:24px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-      </button>
+      <div class="dd">
+        <button class="float" type="button" aria-label="作成メニュー" aria-controls="fabMenu1" data-menu-toggle>
+          <svg class="i" style="width:24px;height:24px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="menu" id="fabMenu1" role="menu" data-place="auto">
+          <button class="menu__item" type="button" role="menuitem" data-snack="メモを作成しました"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>新しいメモ</button>
+          <button class="menu__item" type="button" role="menuitem" data-snack="画像を選択してください"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>画像を追加</button>
+          <button class="menu__item" type="button" role="menuitem" data-snack="予定を追加しました"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>予定を追加</button>
+          <div class="menu__sep" role="separator"></div>
+          <button class="menu__item menu__item--danger" type="button" role="menuitem" data-snack="下書きを削除しました"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>下書きを削除</button>
+        </div>
+      </div>
       <button class="float float--sm" type="button" aria-label="作成（小）">
         <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
       </button>
@@ -105,8 +114,28 @@
       </button>
     </div>
   </section>
+
+  <section class="section">
+    <h2 class="section__title">プラスボタンのメニュー（上にも下にも開く）</h2>
+    <p class="page__lead">画面の右下に固定したプラスボタンです。下に十分な場所があれば下へ、無ければ上へ開きます。どちらにも入らないときは、メニューの高さを抑えてスクロールできます。</p>
+  </section>
 </main>
 
-<script src="assets/app.js" defer></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    CentralUI.fab({
+      label: '作成',
+      position: 'bottom-right',
+      items: [
+        { label: '新しいメモ', icon: 'edit', onSelect: function () { CentralUI.showSnack('メモを作成しました'); } },
+        { label: '画像を追加', icon: 'image', onSelect: function () { CentralUI.showSnack('画像を選択してください'); } },
+        { label: '予定を追加', icon: 'calendar', onSelect: function () { CentralUI.showSnack('予定を追加しました'); } },
+        { separator: true },
+        { label: '下書きを削除', icon: 'trash', danger: true, onSelect: function () { CentralUI.showSnack('下書きを削除しました'); } }
+      ]
+    });
+  });
+</script>
+<script src="dist/central-ui.js" defer></script>
 </body>
 </html>

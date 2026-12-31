@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Universal UI | メニュー・ツールチップ</title>
-<link rel="stylesheet" href="assets/base.css">
+<title>Central UI | メニュー・ツールチップ</title>
+<link rel="stylesheet" href="dist/central-ui.css">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ui-theme')||'dark'}catch(e){}</script>
 </head>
-<body data-page="menus">
+<body data-page="menus" data-shell>
 
 <main class="page" id="content">
   <h1 class="page__title">メニュー・ツールチップ</h1>
@@ -70,8 +70,44 @@
       </span>
     </div>
   </section>
+  <section class="section">
+    <h2 class="section__title">アカウントメニュー</h2>
+    <div class="demo row" style="min-height:330px;align-items:flex-start">
+      <div class="dd">
+        <button class="acct-trigger" type="button" aria-controls="acctMenuDemo" data-menu-toggle aria-label="アカウントメニュー"><span class="avatar avatar--sm" data-acct-avatar></span></button>
+        <div class="menu menu--end acct-menu" id="acctMenuDemo" role="menu">
+          <div class="acct-menu__head">
+            <span class="avatar" data-acct-avatar></span>
+            <span class="acct-menu__text"><span class="acct-menu__name" data-acct-name></span><span class="acct-menu__mail" data-acct-mail></span><span class="acct-menu__role" data-acct-role></span></span>
+          </div>
+          <div class="menu__head">アカウントを切り替え</div>
+          <div data-acct-list></div>
+          <div class="menu__sep" role="separator"></div>
+          <button class="menu__item" type="button" role="menuitem" data-snack="アカウントの追加は準備中です"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>アカウントを追加</button>
+          <button class="menu__item menu__item--danger" type="button" role="menuitem" data-go="auth.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>ログアウト</button>
+        </div>
+      </div>
+      <span class="hint" style="align-self:center">押すと、アカウントを選んで切り替えられます。切り替えは全ページで共有されます。</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">メニューボタン</h2>
+    <div class="demo row" style="min-height:240px;align-items:flex-start">
+      <div class="dd">
+        <button class="hbg" type="button" aria-controls="hbgMenu" data-menu-toggle aria-label="メニュー"><span class="hbg__bar"></span><span class="hbg__bar"></span><span class="hbg__bar"></span></button>
+        <div class="menu" id="hbgMenu" role="menu">
+          <button class="menu__item" type="button" role="menuitem"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>新規作成</button>
+          <button class="menu__item" type="button" role="menuitem"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a3 3 0 1 0-3-3M6 15a3 3 0 1 0 3 3M18 22a3 3 0 1 0-3-3M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>共有</button>
+          <div class="menu__sep" role="separator"></div>
+          <button class="menu__item menu__item--danger" type="button" role="menuitem" data-snack="ごみ箱に移動しました"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>ごみ箱に移動</button>
+        </div>
+      </div>
+      <span class="hint" style="align-self:center">開くと三本線が×に変わります。</span>
+    </div>
+  </section>
 </main>
 
-<script src="assets/app.js" defer></script>
+<script src="dist/central-ui.js" defer></script>
 </body>
 </html>
