@@ -20,8 +20,8 @@ index.html など       部品の見本ページ（機能ごとに分けてあ�
 `template/index.html` を複製し、次の2行を読み込みます。バージョンは固定してください。
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/central-ui@1.0.0/dist/central-ui.css">
-<script src="https://cdn.jsdelivr.net/npm/central-ui@1.0.0/dist/central-ui.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/central-ui@1.1.0/dist/central-ui.css">
+<script src="https://cdn.jsdelivr.net/npm/central-ui@1.1.0/dist/central-ui.js" defer></script>
 ```
 
 `npm publish` すると上の URL で読み込めます。手元のファイルを使うなら `dist/` への相対パスに書き換えます。
@@ -37,6 +37,8 @@ index.html など       部品の見本ページ（機能ごとに分けてあ�
 | ダイアログ | ボタンに `data-open-dialog="id"`、閉じるボタンに `data-close-dialog` |
 | ボトムシート | ボタンに `data-open-sheet="id"` |
 | タブ | 親に `data-tabs` |
+| フォルダー（ツリー） | `<div class="tree">` の中に `<details>` と `<summary class="tree__row">`、中身は `<div class="tree__kids">`。開閉は自動でなめらかに動く |
+| コードブロック | `.code` の中に `.code__bar`（言語とコピーボタン `data-copy="id"`）と `<pre><code id="id">` |
 
 プルダウンは画面に収まるように自動で向きを決めます。下に入らなければ上へ開き、どちらにも入らなければ高さを抑えてスクロールさせます。`data-place="up"` や `data-place="down"` で優先する向きを指定できます。`data-align="start"` / `"end"` で左右のそろえ方も変えられます。
 
@@ -68,6 +70,15 @@ CentralUI.fab({
 | `CentralUI.theme.toggle()` | ダーク/ライトを切り替える |
 | `CentralUI.account` | アカウントの切り替え（`list`、`current`、`switchTo`、`onChange`） |
 | `CentralUI.icons` | 線画アイコンの一覧 |
+
+## 動きのルール
+
+- ホバーで要素を動かさない。色と背景の変化だけで示す。
+- ボトムシートは、上へ開いた位置より先に動かさない。下や中に空白は出さない。
+
+## 資料（wiki）
+
+`wiki.html` に、このデザイン方針を目次と検索つきでまとめています。
 
 ## 画面の枠（サイドバーと上部バー）
 

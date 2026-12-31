@@ -1,6 +1,6 @@
 {
   "name": "central-ui",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Central UI: どのアプリにも CDN から読み込んで使える、日本語の UI 部品集（ビルド不要）",
   "main": "dist/central-ui.js",
   "style": "dist/central-ui.css",

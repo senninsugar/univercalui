@@ -1,4 +1,4 @@
-/* Central UI - shared behaviour (v1.0.0)
+/* Central UI - shared behaviour (v1.1.0)
    ページは data 属性で部品を宣言し、この1ファイルが動きを付ける。
    外部ライブラリ不要。file:// でも動く。
    data-shell を <body> に付けたときだけ、サイドバー・上部バー・検索・アカウントを組み立てる。
@@ -46,6 +46,7 @@
   /* ---------- Page registry（検索・コマンドパレットの一覧） ---------- */
   const PAGES = [
     { id: 'index', href: 'index.html', label: 'ホーム', group: '概要' },
+    { id: 'wiki', href: 'wiki.html', label: 'デザイン方針（wiki）', group: '概要' },
     { id: 'auth', href: 'auth.html', label: '認証（ログイン・コード）', group: '画面' },
     { id: 'chat', href: 'chat.html', label: 'チャット', group: '画面' },
     { id: 'settings', href: 'settings.html', label: '設定', group: '画面' },
@@ -734,8 +735,8 @@
         s.classList.add('is-dragging');
         const P = posOf(s);
         let y = d.base + dy;
-        // 上限・下限の外は引っ張った分だけ抵抗をかける（ゴムのような感触）
-        if (y < P.open) y = P.open + (y - P.open) * 0.25;
+        // 下限の外は引っ張った分だけ抵抗をかける（ゴムのような感触）。上限は止める
+        if (y < P.open) y = P.open;   // 上へは開いた位置より先に行かない（シートの下に空白を作らない）
         if (y > P.closed) y = P.closed + (y - P.closed) * 0.25;
         d.y = y;
         d.pts.push([e.clientY, performance.now()]);
@@ -1211,7 +1212,7 @@
 
   /* 他のアプリから使う公開の窓口 */
   window.CentralUI = {
-    version: '1.0.0',
+    version: '1.1.0',
     showToast: showToast,
     showSnack: showSnack,
     placeMenu: placeMenu,
@@ -1226,6 +1227,88 @@
   };
   window.showToast = showToast;
   window.showSnack = showSnack;
+
+  /* ---------- Tree（フォルダー）: 開閉を高さの変化でなめらかにし、項目を選べる ---------- */
+  function initTrees() {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $$('.tree details').forEach(d => {
+      const sum = d.querySelector(':scope > summary');
+      const kids = d.querySelector(':scope > .tree__kids');
+      if (!sum || !kids) return;
+      sum.setAttribute('aria-expanded', String(d.open));
+      sum.addEventListener('click', e => {
+        e.preventDefault();                       // ブラウザ標準の即時の開閉は使わない
+        if (d.dataset.anim === '1') return;       // 動いている途中は受け付けない
+        const opening = !d.open;
+        sum.setAttribute('aria-expanded', String(opening));
+        if (reduce) { d.open = opening; return; }
+        d.dataset.anim = '1';
+        if (opening) d.open = true;
+        const h = kids.scrollHeight;
+        kids.style.overflow = 'hidden';
+        const body = kids.animate([
+          { height: (opening ? 0 : h) + 'px', opacity: opening ? 0 : 1, transform: opening ? 'translateY(-6px)' : 'none' },
+          { height: (opening ? h : 0) + 'px', opacity: opening ? 1 : 0, transform: opening ? 'none' : 'translateY(-6px)' }
+        ], { duration: 320, easing: 'cubic-bezier(.22,1,.36,1)' });
+        // 中の項目も、少しずつずらして出入りさせる
+        Array.from(kids.children).forEach((c, i) => {
+          if (!c.animate) return;
+          c.animate([
+            { opacity: opening ? 0 : 1, transform: opening ? 'translateX(-6px)' : 'none' },
+            { opacity: opening ? 1 : 0, transform: opening ? 'none' : 'translateX(-6px)' }
+          ], { duration: 260, delay: (opening ? i : Math.max(0, kids.children.length - 1 - i)) * 28, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+        });
+        body.onfinish = () => {
+          if (!opening) d.open = false;
+          kids.style.overflow = '';
+          d.dataset.anim = '';
+        };
+      });
+    });
+
+    // 項目を押すと選択になる（一つだけ選べる）
+    $$('.tree').forEach(tree => {
+      tree.addEventListener('click', e => {
+        const row = e.target.closest('.tree__row, .tree__leaf');
+        if (!row || !tree.contains(row)) return;
+        $$('[aria-selected="true"]', tree).forEach(x => x.setAttribute('aria-selected', 'false'));
+        row.setAttribute('aria-selected', 'true');
+      });
+    });
+  }
+
+  /* ---------- Code block: コピーボタン ---------- */
+  function initCodeCopy() {
+    $$('[data-copy]').forEach(b => {
+      const label = $('.code__copy-label', b) || b;
+      const idle = label.textContent;
+      b.addEventListener('click', () => {
+        const src = document.getElementById(b.dataset.copy);
+        if (!src) return;
+        const text = src.textContent;
+        const fallback = () => {
+          const ta = document.createElement('textarea');
+          ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.append(ta); ta.select();
+          let ok = false;
+          try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+          ta.remove();
+          return ok;
+        };
+        const done = ok => {
+          b.classList.toggle('is-done', ok);
+          label.textContent = ok ? 'コピーしました' : 'コピーできませんでした';
+          clearTimeout(b._t);
+          b._t = setTimeout(() => { b.classList.remove('is-done'); label.textContent = idle; }, 1600);
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => done(true), () => done(fallback()));
+        } else {
+          done(fallback());
+        }
+      });
+    });
+  }
 
   /* ---------- Init ---------- */
   function init() {
@@ -1249,6 +1332,8 @@
     initProgress();
     initLoadButtons();
     initPagers();
+    initTrees();
+    initCodeCopy();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

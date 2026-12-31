@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central UI | デザイン方針（wiki）</title>
+<link rel="stylesheet" href="dist/central-ui.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ui-theme')||'dark'}catch(e){}</script>
+</head>
+<body data-page="wiki" data-shell>
+
+<main class="page" id="content">
+  <h1 class="page__title">デザイン方針（wiki）</h1>
+  <p class="page__lead">Central UI の見た目と動きの決まりをまとめたページです。左の目次で開きたい項目へ移動できます。下の検索欄に言葉を入れると、一致する項目だけに絞り込めます。</p>
+
+  <div class="field" style="max-width:420px;margin-bottom:28px">
+    <label class="field__caption" for="wikiQ">この wiki を検索</label>
+    <input class="field__input" id="wikiQ" type="search" placeholder="例: ボトムシート、色、ホバー" autocomplete="off">
+    <span class="field__help" id="wikiCount"></span>
+  </div>
+
+  <div class="wiki">
+    <nav class="wiki__toc" aria-label="目次">
+      <a href="#basic">基本</a>
+      <a href="#pages">ページ構成</a>
+      <a href="#color">色</a>
+      <a href="#shape">形</a>
+      <a href="#type">文字</a>
+      <a href="#input">入力</a>
+      <a href="#buttons">ボタン</a>
+      <a href="#menus">プラスボタンとメニュー</a>
+      <a href="#auth">認証</a>
+      <a href="#feedback">ダイアログ・ボトムシート・通知</a>
+      <a href="#selection">選択操作</a>
+      <a href="#data">データ表示・フォルダー・コード</a>
+      <a href="#progress">進捗</a>
+      <a href="#chat">チャット</a>
+      <a href="#motion">動き</a>
+      <a href="#a11y">アクセシビリティ</a>
+      <a href="#copy">文言</a>
+      <a href="#rules">変更のルール</a>
+      <a href="#limits">既知の制限</a>
+    </nav>
+
+    <div class="wiki__body" id="wikiBody">
+
+      <section class="wiki__sec" id="basic" data-k="基本 既定 ダーク ライト レイアウト 絵文字 線画">
+        <h2>1. 基本</h2>
+        <ul>
+          <li>既定はダークテーマ。上部バーの月・太陽のアイコンでライトに切り替える。</li>
+          <li>部品の表現は、ピル型ボタン、やわらかい角丸、ばね状の動き、ガラス調のバーと通知。</li>
+          <li>レイアウト（左のサイドバー、上部のバー、最大幅 1040px の本文、機能ごとのページ）は変えない。</li>
+          <li>光る枠、流れる色の縁、Google 風の4色グラデーション、ジェミニ風ローダーは使わない。</li>
+          <li>絵文字は使わない。アイコンは線画の SVG を使う。</li>
+        </ul>
+      </section>
+
+      <section class="wiki__sec" id="pages" data-k="ページ構成 ファイル wiki 見本">
+        <h2>2. ページ構成</h2>
+        <div class="wiki__scroll"><table class="wiki__table">
+          <thead><tr><th>ファイル</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td><code>index.html</code></td><td>全ページへの入口</td></tr>
+            <tr><td><code>wiki.html</code></td><td>このデザイン方針（wiki）</td></tr>
+            <tr><td><code>auth.html</code></td><td>ログイン、利用規約（最後まで読むと同意できる）、6桁の認証コード</td></tr>
+            <tr><td><code>chat.html</code></td><td>会話一覧、メッセージ、入力欄（「+」の添付メニュー）、候補チップ、入力中表示</td></tr>
+            <tr><td><code>settings.html</code></td><td>アカウント切替、表示・通知のスイッチ、ログアウト確認</td></tr>
+            <tr><td><code>buttons.html</code></td><td>ボタン、プラスボタン（メニュー付き）、アイコンボタン</td></tr>
+            <tr><td><code>inputs.html</code></td><td>入力欄、検証、文字数、セレクト、日付、検索</td></tr>
+            <tr><td><code>selection.html</code></td><td>チェック、ラジオ、スイッチ、スライダー、チップ、セグメント</td></tr>
+            <tr><td><code>menus.html</code></td><td>メニュー（上にも下にも開く）、ツールチップ</td></tr>
+            <tr><td><code>navigation.html</code></td><td>タブ、ページネーション、パンくず、下部ナビゲーション</td></tr>
+            <tr><td><code>feedback.html</code></td><td>ダイアログ、ボトムシート、通知、アラート</td></tr>
+            <tr><td><code>progress.html</code></td><td>直線・円形のインジケーター、スケルトン</td></tr>
+            <tr><td><code>data.html</code></td><td>リスト、並べ替えできる表、カード、アバター、バッジ、タグ</td></tr>
+            <tr><td><code>extras.html</code></td><td>アコーディオン、ステッパー、星評価、タイムライン、カルーセル、ファイルドロップ、色選択、タグ入力、フォルダー（ツリー）、数量入力、コードブロック</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="wiki__sec" id="color" data-k="色 変数 ダーク ライト アクセント 背景 文字">
+        <h2>3. 色</h2>
+        <p>色は <code>dist/central-ui.css</code> の変数で管理する。部品に色の値を直接書かない。</p>
+        <div class="wiki__scroll"><table class="wiki__table">
+          <thead><tr><th>変数</th><th>ダーク</th><th>ライト</th><th>用途</th></tr></thead>
+          <tbody>
+            <tr><td><code>--bg-page</code></td><td><span class="wiki__sw" style="background:#131314"></span>#131314</td><td><span class="wiki__sw" style="background:#e6ecf4"></span>#e6ecf4</td><td>ページ背景、入力欄の背景</td></tr>
+            <tr><td><code>--bg-surface</code></td><td><span class="wiki__sw" style="background:#1e1f20"></span>#1e1f20</td><td><span class="wiki__sw" style="background:#ffffff"></span>#ffffff</td><td>カード、ダイアログ、メニュー</td></tr>
+            <tr><td><code>--bg-surface-hover</code></td><td><span class="wiki__sw" style="background:#282a2c"></span>#282a2c</td><td><span class="wiki__sw" style="background:#f0f4fa"></span>#f0f4fa</td><td>ホバー（色の変化だけで表す）</td></tr>
+            <tr><td><code>--bg-elevated</code></td><td><span class="wiki__sw" style="background:#2b2d30"></span>#2b2d30</td><td><span class="wiki__sw" style="background:#d9e1ec"></span>#d9e1ec</td><td>トーナルボタン、吹き出し、無効な面</td></tr>
+            <tr><td><code>--accent</code></td><td><span class="wiki__sw" style="background:#a8c7fa"></span>#a8c7fa</td><td><span class="wiki__sw" style="background:#0b57d0"></span>#0b57d0</td><td>選択、主要操作、フォーカス</td></tr>
+            <tr><td><code>--text-primary</code></td><td><span class="wiki__sw" style="background:#e3e3e3"></span>#e3e3e3</td><td><span class="wiki__sw" style="background:#1f1f1f"></span>#1f1f1f</td><td>本文</td></tr>
+            <tr><td><code>--text-secondary</code></td><td><span class="wiki__sw" style="background:#a8abb0"></span>#a8abb0</td><td><span class="wiki__sw" style="background:#3c4043"></span>#3c4043</td><td>補足</td></tr>
+            <tr><td><code>--text-muted</code></td><td><span class="wiki__sw" style="background:#767a80"></span>#767a80</td><td><span class="wiki__sw" style="background:#5f6368"></span>#5f6368</td><td>時刻、ヒント</td></tr>
+            <tr><td><code>--success</code> / <code>--warning</code> / <code>--danger</code></td><td>緑 / 黄 / 赤</td><td>濃い緑 / 橙 / 濃い赤</td><td>状態表示（淡い背景は <code>-soft</code>）</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="wiki__sec" id="shape" data-k="形 角丸 影 radius shadow">
+        <h2>4. 形</h2>
+        <div class="wiki__scroll"><table class="wiki__table">
+          <thead><tr><th>変数</th><th>値</th><th>用途</th></tr></thead>
+          <tbody>
+            <tr><td><code>--radius-xs</code></td><td>10px</td><td>小さな部品、スケルトン</td></tr>
+            <tr><td><code>--radius-sm</code></td><td>14px</td><td>メニュー項目、サイドバーの項目、ツリーの行</td></tr>
+            <tr><td><code>--radius-md</code></td><td>20px</td><td>入力欄、ドロップダウン、アラート</td></tr>
+            <tr><td><code>--radius-lg</code></td><td>28px</td><td>カード、表、リスト、コードブロック</td></tr>
+            <tr><td><code>--radius-xl</code></td><td>36px</td><td>ダイアログ、ボトムシートの上端</td></tr>
+            <tr><td><code>--radius-full</code></td><td>9999px</td><td>ボタン、チップ、セグメント、ページネーション、スイッチ</td></tr>
+          </tbody>
+        </table></div>
+        <p>影は <code>--shadow-sm</code> / <code>--shadow-md</code> / <code>--shadow-lg</code> の3段階。</p>
+      </section>
+
+      <section class="wiki__sec" id="type" data-k="文字 書体 Noto 見出し 数字">
+        <h2>5. 文字</h2>
+        <ul>
+          <li>書体は Noto Sans JP を先頭に、システムの書体。</li>
+          <li>ページ見出し 28px / 700、カード見出し 16px / 600、本文 14px、補足 12〜13px。</li>
+          <li>数字は <code>tabular-nums</code> で桁を揃える。</li>
+          <li>コードは等幅の書体にする（<code>ui-monospace</code> など）。</li>
+        </ul>
+      </section>
+
+      <section class="wiki__sec" id="input" data-k="入力 ラベル 検証 エラー blur">
+        <h2>6. 入力</h2>
+        <ul>
+          <li>ラベルは入力欄の上に置く（入力中も位置が変わらない）。</li>
+          <li>入力欄は背景 <code>--bg-page</code>、枠 1px、高さ 48px、角丸 20px。フォーカス時はアクセント色の枠と 4px の淡い輪。</li>
+          <li>エラーは赤い枠、赤い文言、先頭に「!」。</li>
+          <li>検証は離れたとき（blur）に行い、以後は入力のたびに更新する。</li>
+        </ul>
+      </section>
+
+      <section class="wiki__sec" id="buttons" data-k="ボタン 塗りつぶし トーナル 枠線 危険 プラス フローティング ホバー 動かさない">
+        <h2>7. ボタン</h2>
+        <div class="wiki__scroll"><table class="wiki__table">
+          <thead><tr><th>種類</th><th>クラス</th><th>使う場面</th></tr></thead>
+          <tbody>
+            <tr><td>塗りつぶし</td><td><code>btn--filled</code></td><td>画面で1つの主要操作</td></tr>
+            <tr><td>トーナル</td><td><code>btn--tonal</code></td><td>副次的な主要操作</td></tr>
+            <tr><td>枠線</td><td><code>btn--outlined</code></td><td>副次操作</td></tr>
+            <tr><td>テキスト</td><td><code>btn--text</code></td><td>キャンセル、補助</td></tr>
+            <tr><td>危険</td><td><code>btn--danger</code></td><td>削除、停止、ログアウト</td></tr>
+            <tr><td>プラス</td><td><code>float</code> / <code>float--ext</code></td><td>作成など、画面の中で最も重要な操作（1画面に1つ）</td></tr>
+            <tr><td>アイコン</td><td><code>icon-btn</code></td><td>ツールバー、閉じる、その他</td></tr>
+          </tbody>
+        </table></div>
+        <ul>
+          <li>押すと少し縮み（0.94）、離すとばね状に戻る。</li>
+          <li>処理中は <code>is-loading</code> で回転表示。無効は不透明度 40%。</li>
+          <li><strong>ホバーでは要素を動かさない。</strong>色と背景の変化だけで示す。浮き上がり、ずれ、拡大、回転はしない。</li>
+        </ul>
+      </section>
+
+      <section class="wiki__sec" id="menus" data-k="プラス メニュー プルダウン 上 下 向き 自動 fab 作成 ツールチップ">
+        <h2>8. プラスボタンとメニュー</h2>
+        <ul>
+          <li>メニューは画面の最前面に固定して開く。親要素の枠で切れない。</li>
+          <li>下に入れば下へ開く。下に入らなければ上へ開く。どちらにも入らなければ高さを抑えて中をスクロールさせる。</li>
+          <li><code>data-place="up"</code> や <code>"down"</code> で優先する向きを指定できる。入らなければ反対へ開く。</li>
+          <li>上へ開くときは下の辺から広がり、下へ開くときは上の辺から広がる。</li>
+          <li>開いている間、プラスボタンは × のように 45 度回る。</li>
+          <li>矢印キーで項目を移動し、Escape で閉じる。チェック項目は選んでも閉じない。</li>
+        </ul>
+        <div class="code">
+          <div class="code__bar">
+            <span class="code__lang">JavaScript</span>
+            <span class="code__file">プラスボタンを作る</span>
+            <button class="code__copy" type="button" data-copy="wikiFab" aria-label="コードをコピー">
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              <span class="code__copy-label">コピー</span>
+            </button>
+          </div>
+          <pre><code id="wikiFab">CentralUI.fab({
+  label: '作成',
+  position: 'bottom-right',
+  items: [
+    { label: '新しいメモ', icon: 'edit', onSelect: () =&gt; {} },
+    { separator: true },
+    { label: '削除', icon: 'trash', danger: true, onSelect: () =&gt; {} }
+  ]
+});</code></pre>
+        </div>
+      </section>
+
+      <section class="wiki__sec" id="auth" data-k="認証 ログイン 利用規約 コード 6桁 再送信">
+        <h2>9. 認証</h2>
+        <ol>
+          <li>メールとパスワード（8文字以上）を入力。</li>
+          <li>利用規約を最後まで読むと、同意のチェックが有効になる。</li>
+          <li>「次へ」で認証コードのダイアログを開く。送信先を表示する。</li>
+          <li>6桁を入力。1桁ごとに次へ、貼り付けに対応、Backspace で戻る。</li>
+          <li>誤りは欄を赤くし、文言を出して空にする。正しければ閉じて「ログインしました」を通知する。</li>
+          <li>再送信は30秒後に有効。</li>
+        </ol>
+        <p>デモ用の正解は <code>123456</code>。実際の認証はサーバー側で検証する。</p>
+      </section>
+
+      <section class="wiki__sec" id="feedback" data-k="ダイアログ ボトムシート 空白 通知 トースト アラート 閉じる スワイプ">
+        <h2>10. ダイアログ・ボトムシート・通知</h2>
+        <ul>
+          <li>サイドバー: 項目は3つだけ（ホーム・画面・コンポーネント）。ページ個別の移動は検索の候補で行う。</li>
+          <li>検索: 入力に合うページを候補として出す。候補を押すと右へ流れて消えてから移動する。</li>
+          <li>コマンドパレット: 押した項目が右へ流れて消え、パネルが閉じてから実行する。</li>
+          <li>ダイアログ: 背景をぼかし、ばね状に上がって出る。ブラウザ標準の <code>dialog</code> を使う。</li>
+          <li>ボトムシート: 下から上がって出る。上端を指で動かすと追従し、離すと「閉じる・途中（data-peek）・全開」のいずれかに止まる。<strong>シートの中や下に空白は出さない。</strong>上へは開いた位置より先に動かさない。</li>
+          <li>通知（トースト）: 画面下中央に、ガラス調で積み重なって出る。左右にスワイプして消せる。3.2秒で消える。アラートは右上の × で閉じられる。</li>
+          <li>共有モーダル: リンクのコピー、アクセス権、メールでの招待、メンバー一覧。</li>
+        </ul>
+      </section>
+
+      <section class="wiki__sec" id="selection" data-k="チェック ラジオ スイッチ スライダー チップ セグメント">
+        <h2>11. 選択操作</h2>
+        <ul>
+          <li>チェックボックス: 角丸 6px。選択時はアクセント色で、チェックが弾むように出る。</li>
+          <li>ラジオ: アクセント色の枠と中の点。</li>
+          <li>スイッチ: 52×30。つまみは弾んで動き、押すと横に伸びる。</li>
+          <li>スライダー: 値を右に表示。つまみは、フォーカス時にだけ輪を出す。</li>
+          <li>チップ: 選択中は淡いアクセント色とチェック。</li>
+          <li>セグメント: 中の選択が浮き上がる。3〜4項目まで。</li>
+        </ul>
+      </section>
+
+      <section class="wiki__sec" id="data" data-k="リスト 表 カード アバター フォルダー ツリー コード コピー 並べ替え">
+        <h2>12. データ表示・フォルダー・コード</h2>
+        <h3>リストと表</h3>
+        <ul>
+          <li>リスト: 行は角丸 20px。ホバーは背景の色だけで変える。</li>
+          <li>表: 角丸 28px。列見出しで並べ替え（<code>aria-sort</code>）。選択行は淡いアクセント色。</li>
+          <li>カード: 押せるカードはホバーで枠と影だけが変わる。位置は動かさない。</li>
+          <li>アバターは重ねて表示する。</li>
+        </ul>
+        <h3>フォルダー（ツリー）</h3>
+        <ul>
+          <li>フォルダーは、閉じた状態と開いた状態で形を変える。開いている間は、薄い青の面で中身が見えることを示す。</li>
+          <li>開閉は、中身の高さを変えながらなめらかに出入りさせる。中の項目は少しずつずらして出す。</li>
+          <li>ファイルは拡張子の印（css、js、html、md）で種類を示す。フォルダーの右には中身の数を出す。</li>
+          <li>項目は押すと選択になり、一つだけ選べる。階層は左の縦の線で示す。</li>
+        </ul>
+        <h3>コードブロック</h3>
+        <ul>
+          <li>上の帯に言語名とファイル名、右にコピーボタンを置く。コピーすると、ボタンの文言が一時的に「コピーしました」に変わる。</li>
+          <li>本文は等幅で、長い行は横に読める。背景は本文と同じ濃さにする。</li>
+        </ul>
+        <div class="code">
+          <div class="code__bar">
+            <span class="code__lang">CSS</span>
+            <span class="code__file">色の変数を使う</span>
+            <button class="code__copy" type="button" data-copy="wikiCss" aria-label="コードをコピー">
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              <span class="code__copy-label">コピー</span>
+            </button>
+          </div>
+          <pre><code id="wikiCss"><span class="tk-com">/* 色は変数で。値を直接書かない */</span>
+<span class="tk-fn">.note</span> {
+  <span class="tk-kw">background</span>: var(--bg-surface);
+  <span class="tk-kw">border</span>: <span class="tk-num">1px</span> solid var(--border-subtle);
+  <span class="tk-kw">border-radius</span>: var(--radius-lg);
+  <span class="tk-kw">color</span>: <span class="tk-str">var(--text-secondary)</span>;
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="wiki__sec" id="progress" data-k="進捗 読み込み スケルトン バー 円形">
+        <h2>13. 進捗</h2>
+        <ul>
+          <li>直線バーはアクセント色から淡い青へのグラデーションに、光が流れる。</li>
+          <li>不確定の処理は、流れる直線か円形。</li>
+          <li>中身の形が分かる画面は、読み込み中にスケルトンを出す。</li>
+        </ul>
+      </section>
+
+      <section class="wiki__sec" id="chat" data-k="チャット 吹き出し 入力中 添付 プラス">
+        <h2>14. チャット</h2>
+        <ul>
+          <li>左に会話一覧（260px）、右に会話。狭い画面では一覧を隠す。</li>
+          <li>自分の発言は右寄せのアクセント色、相手は左寄せの灰色。角は片側だけ小さい。</li>
+          <li>入力欄の「+」は添付などのメニュー。入力欄は画面の下にあるので、メニューは上へ開く。</li>
+          <li>送信後は入力中の3点を出し、返信を表示する。</li>
+        </ul>
+      </section>
+
+      <section class="wiki__sec" id="motion" data-k="動き ばね イージング 時間 ホバー 動かさない 減らす">
+        <h2>15. 動き</h2>
+        <ul>
+          <li>イージング: ばね <code>cubic-bezier(.34,1.56,.64,1)</code>、なめらか <code>cubic-bezier(.22,1,.36,1)</code>。</li>
+          <li>長さ: 通常 220ms、出現 450〜800ms、ばね系 400〜550ms。</li>
+          <li><strong>ホバーで要素を動かさない。</strong>動きは、押した・開いた・出た・選んだときに限る。</li>
+          <li>ボトムシートは跳ね返りのない動きにし、上へは開いた位置より先に動かさない。</li>
+          <li><code>prefers-reduced-motion</code> の指定では動きをほぼ止める。</li>
+        </ul>
+      </section>
+
+      <section class="wiki__sec" id="a11y" data-k="アクセシビリティ キーボード フォーカス aria">
+        <h2>16. アクセシビリティ</h2>
+        <ul>
+          <li>すべての操作はキーボードで行える。フォーカスは 2〜3px のアクセント色の枠。</li>
+          <li>アイコンだけのボタンには <code>aria-label</code>。</li>
+          <li>状態は <code>aria-pressed</code> / <code>aria-selected</code> / <code>aria-expanded</code> / <code>aria-sort</code> で伝える。</li>
+        </ul>
+      </section>
+
+      <section class="wiki__sec" id="copy" data-k="文言 丁寧語 動詞 感嘆符">
+        <h2>17. 文言</h2>
+        <ul>
+          <li>丁寧語（です・ます）で統一する。</li>
+          <li>ボタンは動詞で書く（保存、送信、削除、次へ）。感嘆符と絵文字は使わない。</li>
+        </ul>
+      </section>
+
+      <section class="wiki__sec" id="rules" data-k="変更 ルール 変数 CentralUI data 属性">
+        <h2>18. 変更のルール</h2>
+        <ol>
+          <li>色・角丸・影・余白は <code>dist/central-ui.css</code> の変数を変える。個別の値を直接書かない。</li>
+          <li>新しい部品は、ダークとライトの両方で確認する。</li>
+          <li>動きは既存の <code>--ease-spring</code> / <code>--ease-smooth</code> を使い、<code>prefers-reduced-motion</code> を崩さない。</li>
+          <li>ホバーで要素を動かす指定は書かない。</li>
+          <li>振る舞いは <code>dist/central-ui.js</code> の <code>data-*</code> 属性の仕組みに合わせる。ページ固有の処理は、そのページ末尾の <code>script</code> に書く。</li>
+          <li>ページを追加するときは、<code>dist/central-ui.js</code> の <code>PAGES</code> に1行加え、<code>&lt;body data-page="..." data-shell&gt;</code> を設定する。</li>
+        </ol>
+      </section>
+
+      <section class="wiki__sec" id="limits" data-k="既知 制限 デモ 認証 Noto 確認">
+        <h2>19. 既知の制限</h2>
+        <ul>
+          <li>Noto Sans JP が無い環境では、字の幅が変わる。</li>
+          <li>認証コードの正解はデモ用。利用規約の本文はダミー。</li>
+          <li>Chrome の自動操作で主要な操作を確認済み。すべての画面サイズとブラウザでの目視確認は未実施。</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>
+  /* 検索: 本文の言葉に合う項目だけを残す */
+  (function () {
+    var q = document.getElementById('wikiQ');
+    var count = document.getElementById('wikiCount');
+    var secs = Array.prototype.slice.call(document.querySelectorAll('#wikiBody .wiki__sec'));
+    var links = Array.prototype.slice.call(document.querySelectorAll('.wiki__toc a'));
+    function norm(t) { return (t || '').toLowerCase().replace(/\s+/g, ''); }
+    q.addEventListener('input', function () {
+      var v = norm(q.value), n = 0;
+      secs.forEach(function (sec) {
+        var hit = !v || norm(sec.textContent + ' ' + (sec.dataset.k || '')).indexOf(v) !== -1;
+        sec.hidden = !hit;
+        if (hit) n++;
+      });
+      links.forEach(function (a) {
+        var target = document.querySelector(a.getAttribute('href'));
+        a.hidden = !!(target && target.hidden);
+      });
+      count.textContent = v ? n + ' 件の項目が一致' : '';
+    });
+  })();
+
+  /* 目次: いま読んでいる項目を強調する */
+  (function () {
+    if (!('IntersectionObserver' in window)) return;
+    var map = {};
+    document.querySelectorAll('.wiki__toc a').forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        Object.keys(map).forEach(function (k) { map[k].classList.remove('is-current'); });
+        var a = map[en.target.id];
+        if (a) a.classList.add('is-current');
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    document.querySelectorAll('#wikiBody .wiki__sec').forEach(function (s) { io.observe(s); });
+  })();
+</script>
+<script src="dist/central-ui.js" defer></script>
+</body>
+</html>
