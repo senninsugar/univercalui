@@ -46,7 +46,7 @@
   /* ---------- Page registry（検索・コマンドパレットの一覧） ---------- */
   const PAGES = [
     { id: 'index', href: 'index.html', label: 'ホーム', group: '概要' },
-    { id: 'wiki', href: 'wiki.html', label: 'デザイン方針（wiki）', group: '概要' },
+    { id: 'wiki', href: 'wiki.html', label: 'デザイン方針（wiki）', group: '資料' },
     { id: 'auth', href: 'auth.html', label: '認証（ログイン・コード）', group: '画面' },
     { id: 'chat', href: 'chat.html', label: 'チャット', group: '画面' },
     { id: 'settings', href: 'settings.html', label: '設定', group: '画面' },
@@ -58,7 +58,8 @@
     { id: 'feedback', href: 'feedback.html', label: 'ダイアログ・通知', group: 'コンポーネント' },
     { id: 'progress', href: 'progress.html', label: '進捗・読み込み', group: 'コンポーネント' },
     { id: 'data', href: 'data.html', label: 'リスト・表・カード', group: 'コンポーネント' },
-    { id: 'extras', href: 'extras.html', label: '追加コンポーネント', group: 'コンポーネント' }
+    { id: 'extras', href: 'extras.html', label: '追加コンポーネント', group: 'コンポーネント' },
+    { id: 'layout', href: 'layout.html', label: '表示・レイアウト', group: 'コンポーネント' }
   ];
 
   /* ---------- アカウント（全ページで共有し、localStorage に保存。別のタブにも反映） ---------- */
@@ -187,17 +188,18 @@
   };
 
   /* ---------- Shell: サイドバー（3項目だけ）と上部バー ---------- */
-  const SIDE = [
-    { key: '概要', label: 'ホーム', href: 'index.html', icon: 'home' },
-    { key: '画面', label: '画面', href: 'index.html#screens', icon: 'screen' },
-    { key: 'コンポーネント', label: 'コンポーネント', href: 'index.html#components', icon: 'grid' }
-  ];
+  const NAV_ICON = { '概要': 'home', '資料': 'file', '画面': 'screen', 'コンポーネント': 'grid' };
 
   function buildShell() {
     const main = $('main');
     if (!main) return;
     const current = document.body.dataset.page || '';
-    const curGroup = (PAGES.find(p => p.id === current) || {}).group;
+    const navGroups = [];
+    PAGES.forEach(p => {
+      let g = navGroups.find(x => x.name === p.group);
+      if (!g) navGroups.push(g = { name: p.group, items: [] });
+      g.items.push(p);
+    });
 
     const sidebar = document.createElement('aside');
     sidebar.className = 'sidebar';
@@ -208,9 +210,11 @@
         '<button class="icon-btn" id="sbToggle" type="button" aria-label="サイドバーを開閉">' + svg('menu') + '</button>' +
         '<span class="sidebar__brand">Central UI</span>' +
       '</div>' +
-      '<nav class="nav">' + SIDE.map(s =>
-        '<a href="' + s.href + '" title="' + s.label + '"' + (s.key === curGroup ? ' aria-current="page"' : '') + '>' +
-          svg(s.icon, 'nav__icon') + '<span class="nav__label">' + s.label + '</span></a>'
+      '<nav class="nav">' + navGroups.map(g =>
+        '<div class="nav__group">' + g.name + '</div>' + g.items.map(p =>
+          '<a href="' + p.href + '" title="' + p.label + '"' + (p.id === current ? ' aria-current="page"' : '') + '>' +
+            svg(NAV_ICON[g.name], 'nav__icon') + '<span class="nav__label">' + p.label + '</span></a>'
+        ).join('')
       ).join('') + '</nav>';
 
     const wrap = document.createElement('div');
@@ -225,11 +229,13 @@
         '</label>' +
         '<ul class="suggest" id="suggest" role="listbox" aria-label="検索候補" hidden></ul>' +
       '</div>' +
+      '<div class="topbar__end">' +
       '<button class="icon-btn" id="cmdBtn" type="button" aria-label="コマンドパレットを開く（Ctrl K）">' + svg('command') + '</button>' +
       '<button class="icon-btn" id="themeBtn" type="button" aria-label="ダーク/ライトを切り替え">' + svg('moon') + '</button>' +
       '<div class="dd acct-dd">' +
         '<button class="acct-trigger" type="button" data-menu-toggle aria-controls="acctMenu" aria-label="アカウントメニュー"><span class="avatar avatar--sm" data-acct-avatar></span></button>' +
         accountMenuHTML('acctMenu') +
+      '</div>' +
       '</div>';
 
     main.parentNode.insertBefore(wrap, main);

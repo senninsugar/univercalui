@@ -1234,7 +1234,7 @@ dialog.dlg.is-closing[open]::backdrop { animation: fadeOut 0.28s var(--ease-smoo
   background: var(--bg-surface); border-bottom: 1px solid var(--border-subtle);
 }
 .code__lang {
-  font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent);
+  font-size: 12.5px; font-weight: 700; letter-spacing: 0.01em; text-transform: lowercase; color: var(--text-primary);
 }
 .code__file { font-size: 12.5px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .code__copy {
@@ -1354,3 +1354,100 @@ body.sb-collapsed .nav a { width: 100%; }
   .wiki__toc a { padding: 6px 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); }
 }
 
+
+/* ---------- 表示・レイアウト（追加コンポーネント） ---------- */
+.page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.page-head__title { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+.page-head__meta { margin-top: 4px; font-size: 13px; color: var(--text-muted); }
+.page-head__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.empty {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 40px 24px; border: 1px dashed var(--border-strong); border-radius: var(--radius-lg);
+}
+.empty__icon {
+  display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 10px;
+  border-radius: 50%; background: var(--bg-elevated); color: var(--text-secondary);
+}
+.empty__icon .i { width: 26px; height: 26px; }
+.empty__title { margin: 0 0 6px; font-size: 16px; font-weight: 600; }
+.empty__text { margin: 0 0 16px; max-width: 340px; font-size: 13.5px; line-height: 1.6; color: var(--text-secondary); }
+
+.banner {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px 12px 16px;
+  border-radius: var(--radius-md); background: var(--bg-elevated); color: var(--text-primary);
+  box-shadow: inset 3px 0 0 var(--accent); font-size: 13.5px; line-height: 1.5;
+}
+.banner__text { flex: 1; min-width: 0; }
+.banner--warn { box-shadow: inset 3px 0 0 var(--warning); }
+.banner--danger { box-shadow: inset 3px 0 0 var(--danger); }
+.banner .btn { flex: none; }
+.banner .alert-close { flex: none; }
+
+.kbd {
+  display: inline-block; min-width: 22px; padding: 1px 7px; border: 1px solid var(--border-strong);
+  border-bottom-width: 2px; border-radius: 6px; background: var(--bg-elevated); color: var(--text-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; line-height: 1.6; text-align: center;
+}
+
+.kv {
+  display: grid; grid-template-columns: max-content 1fr; gap: 12px 28px; margin: 0; font-size: 14px;
+}
+.kv dt { color: var(--text-muted); }
+.kv dd { margin: 0; color: var(--text-primary); overflow-wrap: anywhere; }
+@media (max-width: 520px) { .kv { grid-template-columns: 1fr; gap: 2px; } .kv dd { margin-bottom: 10px; } }
+
+.divider-label { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--text-muted); }
+.divider-label::before, .divider-label::after { content: ""; flex: 1; height: 1px; background: var(--border-subtle); }
+
+.icon-badge { position: relative; display: inline-grid; place-items: center; }
+.icon-badge__count {
+  position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 9px; background: var(--danger); color: #fff; font-size: 11px; font-weight: 700;
+  line-height: 18px; text-align: center; box-shadow: 0 0 0 2px var(--bg-page);
+}
+
+dialog.drawer {
+  margin: 0 0 0 auto; width: min(380px, 100vw); height: 100vh; max-height: none;
+  padding: 24px; border: 0; border-left: 1px solid var(--border-strong); border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+}
+dialog.drawer[open] { animation: drawerIn 0.4s var(--ease-smooth); }
+dialog.drawer.is-closing[open] { animation: drawerOut 0.28s var(--ease-smooth) forwards; }
+@keyframes drawerIn { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes drawerOut { to { transform: translateX(100%); } }
+
+/* ---------- 上部バーの右側（コマンド・ダーク切替・アカウント）を右寄せ ---------- */
+.topbar__end { display: flex; align-items: center; gap: 8px; margin-left: auto; flex: none; }
+
+/* ---------- 出現のアニメーション（ホバーでは動かさない） ---------- */
+.topbar { animation: topbarIn 0.6s var(--ease-smooth) backwards; }
+@keyframes topbarIn { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
+.topbar__end > * { animation: fadeSlide 0.5s var(--ease-smooth) backwards; }
+.topbar__end > :nth-child(2) { animation-delay: 0.06s; }
+.topbar__end > :nth-child(3) { animation-delay: 0.12s; }
+#themeBtn svg { transition: transform 0.6s var(--ease-spring); }
+[data-theme="light"] #themeBtn svg { transform: rotate(180deg); }
+.icon-btn:active { transform: scale(0.9); }
+
+.sidebar .nav__group { animation: fadeSlide 0.45s var(--ease-smooth) backwards; }
+.sidebar .nav a { animation: fadeSlide 0.5s var(--ease-smooth) backwards; }
+.sidebar .nav a:nth-child(2) { animation-delay: 0.04s; }
+.sidebar .nav a:nth-child(3) { animation-delay: 0.08s; }
+.sidebar .nav a:nth-child(4) { animation-delay: 0.12s; }
+.sidebar .nav a:nth-child(5) { animation-delay: 0.16s; }
+.sidebar .nav a:nth-child(6) { animation-delay: 0.2s; }
+.sidebar .nav a:nth-child(7) { animation-delay: 0.24s; }
+.sidebar .nav a:nth-child(8) { animation-delay: 0.28s; }
+.sidebar .nav a:nth-child(9) { animation-delay: 0.32s; }
+.sidebar .nav a:nth-child(n+10) { animation-delay: 0.36s; }
+
+.page > .page__title, .page > .page__lead { animation: fadeSlide 0.55s var(--ease-smooth) backwards; }
+.page > .page__lead { animation-delay: 0.08s; }
+.page > .section { animation: fadeSlide 0.6s var(--ease-smooth) backwards; }
+.page > .section:nth-of-type(1) { animation-delay: 0.16s; }
+.page > .section:nth-of-type(2) { animation-delay: 0.22s; }
+.page > .section:nth-of-type(3) { animation-delay: 0.28s; }
+.page > .section:nth-of-type(4) { animation-delay: 0.34s; }
+.page > .section:nth-of-type(n+5) { animation-delay: 0.4s; }
+
+.sidebar .nav a .nav__icon, .sidebar .nav a .nav__label { transition: opacity 0.3s var(--ease-smooth); }

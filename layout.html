@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central UI | 表示・レイアウト</title>
+<link rel="stylesheet" href="dist/central-ui.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ui-theme')||'dark'}catch(e){}</script>
+</head>
+<body data-page="layout" data-shell>
+
+<main class="page" id="content">
+  <h1 class="page__title">表示・レイアウト</h1>
+  <p class="page__lead">ページの見出し、中身がないときの表示、お知らせ、項目の一覧、区切り、通知の数、右から開くパネルをまとめたページです。</p>
+
+  <section class="section">
+    <h2 class="section__title">ページヘッダー</h2>
+    <div class="demo">
+      <div class="page-head" style="width:100%">
+        <div>
+          <h3 class="page-head__title">プロジェクト一覧</h3>
+          <div class="page-head__meta">全 12 件・最終更新 今日 10:24</div>
+        </div>
+        <div class="page-head__actions">
+          <button class="btn btn--outlined btn--sm" type="button">書き出し</button>
+          <button class="btn btn--filled btn--sm" type="button">新規作成</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">空の状態</h2>
+    <div class="demo">
+      <div class="empty" style="width:100%">
+        <div class="empty__icon">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l2.5-7h13L21 13v6H3z"/><path d="M3 13h5l1.5 2.5h5L16 13h5"/></svg>
+        </div>
+        <p class="empty__title">まだファイルがありません</p>
+        <p class="empty__text">ファイルを追加すると、ここに一覧で表示されます。</p>
+        <div><button class="btn btn--tonal" type="button">ファイルを追加</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">お知らせバナー</h2>
+    <div class="demo col">
+      <div class="banner" role="status">
+        <span class="banner__text">メンテナンスは今夜 23 時から 30 分ほどかかる予定です。</span>
+        <button class="btn btn--text btn--sm" type="button">詳細</button>
+        <button class="alert-close" type="button" aria-label="閉じる">×</button>
+      </div>
+      <div class="banner banner--warn" role="status">
+        <span class="banner__text">保存容量が残り 10% です。不要なファイルを整理してください。</span>
+        <button class="btn btn--text btn--sm" type="button">整理する</button>
+      </div>
+      <div class="banner banner--danger" role="alert">
+        <span class="banner__text">接続できません。ネットワークを確認してから再度お試しください。</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">キーボード表示</h2>
+    <div class="demo">
+      <p class="muted" style="margin:0;line-height:2">
+        保存は <span class="kbd">Ctrl</span> + <span class="kbd">S</span>、コマンドパレットは <span class="kbd">Ctrl</span> + <span class="kbd">K</span>、検索は <span class="kbd">/</span> です。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">定義リスト（項目と値）</h2>
+    <div class="demo">
+      <dl class="kv" style="width:100%">
+        <dt>名前</dt><dd>佐藤 美咲</dd>
+        <dt>メール</dt><dd>misaki@example.com</dd>
+        <dt>所属</dt><dd>デザインチーム</dd>
+        <dt>権限</dt><dd>管理者（すべての設定を変更できます）</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">ラベル付きの区切り線</h2>
+    <div class="demo col">
+      <div class="divider-label">または</div>
+      <div class="divider-label">今日</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">通知の数（バッジ付きアイコン）</h2>
+    <div class="demo row" style="gap:28px">
+      <button class="icon-btn icon-badge" type="button" aria-label="通知 3 件">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>
+        <span class="icon-badge__count" aria-hidden="true">3</span>
+      </button>
+      <button class="icon-btn icon-badge" type="button" aria-label="通知 120 件以上">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>
+        <span class="icon-badge__count" aria-hidden="true">99+</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section__title">ドロワー（右から開くパネル）</h2>
+    <div class="demo">
+      <button class="btn btn--outlined" type="button" data-open-dialog="dlgDrawer">詳細パネルを開く</button>
+    </div>
+    <dialog class="dlg drawer" id="dlgDrawer" aria-labelledby="dlgDrawerTitle">
+      <h2 class="dlg__title" id="dlgDrawerTitle">ファイルの詳細</h2>
+      <dl class="kv" style="margin-top:16px">
+        <dt>ファイル名</dt><dd>report-2026.pdf</dd>
+        <dt>サイズ</dt><dd>2.4 MB</dd>
+        <dt>更新日</dt><dd>2026年12月30日</dd>
+        <dt>共有</dt><dd>3 人</dd>
+      </dl>
+      <div class="dlg__actions">
+        <button class="btn btn--text" type="button" data-close-dialog>閉じる</button>
+        <button class="btn btn--filled" type="button" data-close-dialog>ダウンロード</button>
+      </div>
+    </dialog>
+  </section>
+</main>
+
+<script src="dist/central-ui.js" defer></script>
+</body>
+</html>
