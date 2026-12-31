@@ -18,8 +18,15 @@
     close: '<path d="M6 6l12 12M18 6L6 18"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
     send: '<path d="M4 12l16-8-6 16-2-7z"/>',
-    more: '<circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/>'
+    more: '<circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/>',
+    home: '<path d="M3 11l9-7 9 7v8a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z"/>',
+    screen: '<rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/>',
+    grid: '<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>',
+    command: '<path d="M9 9V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3"/>'
   };
+
+  /* 項目のアイコン（縮小サイドバーで表示）: グループごとに割り当て */
+  const GROUP_ICON = { '概要': 'home', '画面': 'screen', 'コンポーネント': 'grid' };
 
   function svg(name, cls) {
     return '<svg class="i' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (ICON[name] || '') + '</svg>';
@@ -52,7 +59,8 @@
     const navHTML = groups.map(g =>
       '<div class="nav__group">' + g + '</div>' +
       PAGES.filter(p => p.group === g).map(p =>
-        '<a href="' + p.href + '"' + (p.id === current ? ' aria-current="page"' : '') + '><span class="nav__label">' + p.label + '</span></a>'
+        '<a href="' + p.href + '" title="' + p.label + '"' + (p.id === current ? ' aria-current="page"' : '') + '>' +
+          svg(GROUP_ICON[p.group] || 'grid', 'nav__icon') + '<span class="nav__label">' + p.label + '</span></a>'
       ).join('')
     ).join('');
 
@@ -76,6 +84,7 @@
       '<label class="searchbar">' + svg('search') +
         '<input id="navFilter" type="search" placeholder="コンポーネントを検索" aria-label="コンポーネントを検索" autocomplete="off"/>' +
       '</label>' +
+      '<button class="icon-btn" id="cmdBtn" type="button" aria-label="コマンドパレットを開く（Ctrl K）">' + svg('command') + '</button>' +
       '<button class="icon-btn" id="themeBtn" type="button" aria-label="ダーク/ライトを切り替え">' + svg('moon') + '</button>';
 
     main.parentNode.insertBefore(wrap, main);
@@ -130,39 +139,106 @@
     try { localStorage.setItem('ui-theme', t); } catch (e) { /* */ }
   }
 
-  /* ---------- Snackbar ---------- */
-  let snackStack = null;
-  function showSnack(message, actionLabel, onAction) {
-    if (!snackStack) {
-      snackStack = document.createElement('div');
-      snackStack.className = 'snack-stack';
-      snackStack.setAttribute('role', 'status');
-      snackStack.setAttribute('aria-live', 'polite');
-      document.body.append(snackStack);
+  /* ---------- Toasts (stacked, swipe to dismiss) ---------- */
+  const TOAST_ICONS = {
+    success: '<path d="M20 6 9 17l-5-5"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/>',
+    warn: '<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
+    danger: '<path d="M18 6 6 18M6 6l12 12"/>'
+  };
+  let toastHost = null;
+  function ensureToastHost() {
+    if (!toastHost) {
+      toastHost = document.createElement('div');
+      toastHost.className = 'toast-container';
+      toastHost.setAttribute('role', 'status');
+      toastHost.setAttribute('aria-live', 'polite');
+      document.body.append(toastHost);
     }
-    const el = document.createElement('div');
-    el.className = 'snack';
-    const text = document.createElement('span');
-    text.textContent = message;
-    el.append(text);
-    let timer;
-    const remove = () => {
-      clearTimeout(timer);
-      el.classList.add('is-out');
-      setTimeout(() => el.remove(), 200);
+    return toastHost;
+  }
+  function layoutToasts() {
+    $$('.toast:not(.leaving)', ensureToastHost()).reverse().forEach((el, i) => {
+      el.style.setProperty('--off', (i * 12) + 'px');
+      el.style.setProperty('--sc', String(1 - i * 0.05));
+      el.style.setProperty('--op', i > 2 ? '0' : String(1 - i * 0.25));
+      el.style.zIndex = String(100 - i);
+      el.style.pointerEvents = i > 1 ? 'none' : 'auto';
+    });
+  }
+  function dismissToast(el, dir) {
+    if (el.dataset.gone) return;
+    el.dataset.gone = '1';
+    clearTimeout(Number(el.dataset.timer));
+    el.classList.add('leaving');
+    if (dir) el.style.translate = (dir * 120) + '% 0';
+    layoutToasts();
+    setTimeout(() => el.remove(), 320);
+  }
+  function attachSwipe(el) {
+    let sx = 0, dx = 0, down = false;
+    el.addEventListener('pointerdown', e => {
+      if (e.target.closest('.toast-action')) return;
+      down = true; sx = e.clientX; dx = 0;
+      el.classList.add('dragging');
+      if (el.setPointerCapture) el.setPointerCapture(e.pointerId);
+    });
+    el.addEventListener('pointermove', e => {
+      if (!down) return;
+      dx = e.clientX - sx;
+      el.style.translate = dx + 'px 0';
+    });
+    const up = () => {
+      if (!down) return;
+      down = false;
+      el.classList.remove('dragging');
+      if (Math.abs(dx) > 80) dismissToast(el, dx > 0 ? 1 : -1);
+      else el.style.translate = '';
     };
-    if (actionLabel) {
+    el.addEventListener('pointerup', up);
+    el.addEventListener('pointercancel', up);
+  }
+  function showToast(message, type, action, onAction) {
+    type = type || 'success';
+    const el = document.createElement('div');
+    el.className = 'toast toast-' + type;
+    el.innerHTML =
+      '<span class="toast-icon"><svg viewBox="0 0 24 24" aria-hidden="true">' + (TOAST_ICONS[type] || TOAST_ICONS.success) + '</svg></span>' +
+      '<span class="toast-msg"></span><span class="toast-progress"></span>';
+    el.querySelector('.toast-msg').textContent = message;
+    if (action) {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'snack__action';
-      b.textContent = actionLabel;
-      b.addEventListener('click', () => { if (onAction) onAction(); remove(); });
-      el.append(b);
+      b.className = 'toast-action';
+      b.textContent = action;
+      b.addEventListener('click', e => { e.stopPropagation(); if (onAction) onAction(); dismissToast(el); });
+      el.insertBefore(b, el.querySelector('.toast-progress'));
     }
-    snackStack.append(el);
-    timer = setTimeout(remove, 4500);
+    ensureToastHost().appendChild(el);
+    attachSwipe(el);
+    el.dataset.timer = String(setTimeout(() => dismissToast(el), 3200));
+    layoutToasts();
+    return el;
   }
+  window.showToast = showToast;
+  // 既存の呼び出し（成功扱いの通知）との互換
+  function showSnack(message, actionLabel, onAction) { return showToast(message, 'success', actionLabel, onAction); }
   window.showSnack = showSnack;
+
+  // data-toast: 押したら通知。data-toast-toggle: スイッチの切替で通知。data-dismiss: アラートを閉じる
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-toast]');
+    if (t) { showToast(t.dataset.toast, t.dataset.type || 'success'); return; }
+    const d = e.target.closest('[data-dismiss]');
+    if (d) {
+      const a = d.closest('.alert');
+      if (a) { a.classList.add('leaving'); setTimeout(() => a.remove(), 300); }
+    }
+  });
+  document.addEventListener('change', e => {
+    const t = e.target.closest('[data-toast-toggle]');
+    if (t) showToast(t.dataset.toastToggle + 'を' + (t.checked ? 'オン' : 'オフ') + 'にしました', 'info');
+  });
 
   /* ---------- Menus (dropdown / select / checkable) ---------- */
   function closeMenus(except) {
@@ -271,6 +347,18 @@
   }
 
   /* ---------- Dialogs ---------- */
+  /* 閉じるときは退場アニメーションを再生してから close する */
+  function closeDialog(d) {
+    if (!d.open || d.classList.contains('is-closing')) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { d.close(); return; }
+    d.classList.add('is-closing');
+    setTimeout(() => {
+      d.classList.remove('is-closing');
+      d.close();
+    }, 280);
+  }
+
   function initDialogs() {
     $$('[data-open-dialog]').forEach(b => {
       b.addEventListener('click', () => {
@@ -283,9 +371,11 @@
         // 背景クリックで閉じる（ダイアログ外枠の判定）
         const r = d.getBoundingClientRect();
         const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
-        if (!inside) d.close();
+        if (!inside) closeDialog(d);
       });
-      $$('[data-close-dialog]', d).forEach(b => b.addEventListener('click', () => d.close()));
+      // Esc キーも同じ退場アニメーションを通す
+      d.addEventListener('cancel', e => { e.preventDefault(); closeDialog(d); });
+      $$('[data-close-dialog]', d).forEach(b => b.addEventListener('click', () => closeDialog(d)));
     });
   }
 
@@ -396,7 +486,7 @@
           b.addEventListener('click', () => {
             sel = dt;
             input.value = dt.getFullYear() + '/' + (dt.getMonth() + 1) + '/' + d;
-            dlg.close();
+            closeDialog(dlg);
           });
           grid.append(b);
         }
@@ -555,12 +645,119 @@
     });
   }
 
+  /* ---------- Command palette (Ctrl K) ---------- */
+  function initCommandPalette() {
+    const CMDS = [
+      { label: '新規作成', key: 'Ctrl N', run: () => showToast('新規作成の画面を開きます', 'info') },
+      { label: '検索', key: '/', run: () => { const f = $('#navFilter'); if (f) f.focus(); } },
+      { label: '設定を開く', key: '', run: () => { location.href = 'settings.html'; } },
+      { label: 'テーマを切り替え', key: 'Ctrl T', run: () => $('#themeBtn').click() },
+      { label: 'ホーム', key: '', run: () => { location.href = 'index.html'; } },
+      { label: 'サインアウト', key: '', run: () => { location.href = 'auth.html'; } }
+    ];
+
+    const backdrop = document.createElement('div');
+    backdrop.className = 'cmd-backdrop';
+    backdrop.innerHTML =
+      '<div class="cmd-panel" role="dialog" aria-modal="true" aria-label="コマンドパレット">' +
+        '<input class="cmd-input" id="cmdInput" placeholder="コマンドを検索" aria-label="コマンドを検索" autocomplete="off">' +
+        '<ul class="cmd-list" id="cmdList" role="listbox"><li class="cmd-hl" id="cmdHl" aria-hidden="true"></li></ul>' +
+      '</div>';
+    document.body.appendChild(backdrop);
+
+    const input = $('#cmdInput', backdrop);
+    const list = $('#cmdList', backdrop);
+    const hl = $('#cmdHl', backdrop);
+    let shown = [];
+    const isOpen = () => backdrop.classList.contains('open');
+
+    function setSel(i) {
+      const items = $$('.cmd-item', list);
+      items.forEach((el, n) => { el.classList.toggle('sel', n === i); el.setAttribute('aria-selected', String(n === i)); });
+      if (items[i]) hl.style.transform = 'translateY(' + (items[i].offsetTop - 8) + 'px)';
+    }
+
+    function render() {
+      const q = input.value.trim().toLowerCase();
+      shown = CMDS.filter(c => c.label.toLowerCase().includes(q));
+      $$('.cmd-item, .cmd-empty', list).forEach(n => n.remove());
+      if (!shown.length) {
+        list.insertAdjacentHTML('beforeend', '<li class="cmd-empty">一致するコマンドがありません</li>');
+        hl.style.opacity = 0;
+        return;
+      }
+      hl.style.opacity = 1;
+      shown.forEach((c, i) => {
+        const li = document.createElement('li');
+        li.className = 'cmd-item';
+        li.setAttribute('role', 'option');
+        const name = document.createElement('span');
+        name.textContent = c.label;
+        li.appendChild(name);
+        if (c.key) {
+          const k = document.createElement('kbd');
+          k.className = 'cmd-key';
+          k.textContent = c.key;
+          li.appendChild(k);
+        }
+        li.addEventListener('mouseenter', () => setSel(i));
+        li.addEventListener('click', () => run(i));
+        list.appendChild(li);
+      });
+      setSel(0);
+    }
+
+    function open() {
+      backdrop.classList.add('open');
+      input.value = '';
+      render();
+      setTimeout(() => input.focus(), 60);
+    }
+    function close() { backdrop.classList.remove('open'); }
+    function run(i) {
+      const c = shown[i];
+      if (!c) return;
+      close();
+      c.run();
+    }
+    function move(delta) {
+      const items = $$('.cmd-item', list);
+      if (!items.length) return;
+      const cur = items.findIndex(el => el.classList.contains('sel'));
+      const next = (cur + delta + items.length) % items.length;
+      setSel(next);
+      items[next].scrollIntoView({ block: 'nearest' });
+    }
+
+    input.addEventListener('input', render);
+    input.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+      else if (e.key === 'Enter') {
+        e.preventDefault();
+        const cur = $$('.cmd-item', list).findIndex(el => el.classList.contains('sel'));
+        run(Math.max(cur, 0));
+      }
+    });
+    backdrop.addEventListener('click', e => { if (e.target === backdrop) close(); });
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        isOpen() ? close() : open();
+      } else if (e.key === 'Escape' && isOpen()) {
+        close();
+      }
+    });
+    $('#cmdBtn').addEventListener('click', open);
+  }
+
   /* ---------- Init ---------- */
   function init() {
     let theme = 'dark';
     try { theme = localStorage.getItem('ui-theme') || 'dark'; } catch (e) { /* */ }
     buildShell();
     setTheme(theme);
+    initCommandPalette();
     initMenus();
     $$('[data-tabs]').forEach(initTabs);
     initDialogs();
